@@ -1,0 +1,12 @@
+[extends]
+base = "base.toml"
+
+[policy]
+enabled = true
+green_mode = "strict_radius_10"
+fuel_forbid_before_min = 480
+use_arc_crossing_sensitivity = false
+
+[dynamic]
+enabled = false
+

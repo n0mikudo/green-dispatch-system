@@ -1,0 +1,9 @@
+[extends]
+base = "base.toml"
+
+[policy]
+enabled = false
+
+[dynamic]
+enabled = false
+

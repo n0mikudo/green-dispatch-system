@@ -1,0 +1,14 @@
+[extends]
+base = "base.toml"
+
+[policy]
+enabled = true
+green_mode = "strict_radius_10"
+
+[dynamic]
+enabled = true
+
+[experiment]
+monte_carlo_samples = 500
+random_seeds = [11, 22, 33, 44, 55]
+

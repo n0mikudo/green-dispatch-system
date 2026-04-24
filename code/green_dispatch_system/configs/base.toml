@@ -1,0 +1,61 @@
+[project]
+seed = 20260424
+output_dir = "outputs"
+
+[data]
+raw_dir = "../../附件"
+processed_dir = "data/processed"
+green_mode = "strict_radius_10"
+impute_missing_order_fields = true
+oversize_split_enabled = true
+
+[time]
+zero_clock = "08:00"
+service_min = 20
+speed_tail_mode = "realistic_evening"
+
+[cost]
+fixed_cost_per_vehicle = 400.0
+wait_cost_per_hour = 20.0
+late_cost_per_hour = 50.0
+fuel_price_per_liter = 7.61
+elec_price_per_kwh = 1.64
+carbon_price_per_kg = 0.65
+fuel_emission_kg_per_liter = 2.547
+elec_emission_kg_per_kwh = 0.501
+
+[solver]
+initial_solution_modes = ["spacetime_greedy", "savings", "heavy_customer_first"]
+alns_iterations = 200
+destroy_ratio_min = 0.05
+destroy_ratio_max = 0.25
+sa_initial_temp = 2500.0
+sa_cooling = 0.997
+weight_reaction = 0.2
+weight_update_interval = 50
+departure_grid_min = 5
+max_candidate_insertions_per_task = 100
+exact_repair_route_size_limit = 7
+local_search_frequency = 15
+exact_repair_frequency = 50
+
+[policy]
+enabled = false
+green_mode = "strict_radius_10"
+fuel_forbid_before_min = 480
+use_arc_crossing_sensitivity = false
+
+[dynamic]
+enabled = false
+freeze_horizon_min = 30
+committed_eta_threshold_min = 20
+stability_weight = 25.0
+eta_change_weight = 0.02
+new_vehicle_weight = 200.0
+replanning_budget_sec_low = 5
+replanning_budget_sec_mid = 20
+replanning_budget_sec_high = 60
+
+[experiment]
+monte_carlo_samples = 200
+random_seeds = [11, 22, 33]

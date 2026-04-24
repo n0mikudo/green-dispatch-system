@@ -1,0 +1,28 @@
+# Default-deny publish policy: only keep the code project.
+*
+!.gitignore
+!code/
+!code/green_dispatch_system/
+!code/green_dispatch_system/**
+
+# Never publish markdown/docs or competition materials.
+*.md
+*.pdf
+*.zip
+debug.log
+~$*.docx
+doc/
+附件/
+优秀论文模版/
+
+# Keep the repository code-only and omit generated artifacts/data.
+code/green_dispatch_system/README.md
+code/green_dispatch_system/outputs/
+code/green_dispatch_system/data/processed/
+
+# Python caches and local environments.
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.venv/
+venv/
