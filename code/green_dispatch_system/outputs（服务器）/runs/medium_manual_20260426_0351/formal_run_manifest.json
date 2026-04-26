@@ -1,0 +1,838 @@
+{
+  "profile": "medium",
+  "run_control": {
+    "include_experiments": true,
+    "resume_existing": false,
+    "paper_full": false,
+    "run_id": null,
+    "argv": [
+      "cli.py",
+      "run-formal",
+      "--config",
+      "base.toml",
+      "--profile",
+      "medium"
+    ],
+    "q1_seeds": [
+      11,
+      22,
+      33
+    ],
+    "q2_seed": 111,
+    "q3_seed": 211
+  },
+  "code_status": {
+    "returncode": 0,
+    "short": [
+      "M configs/base.toml",
+      " M configs/events_case_01.json",
+      " M pyproject.toml",
+      " M src/core/utils.py",
+      " M src/data/loaders.py",
+      " M src/eval/energy_cost.py",
+      " M src/eval/feasibility.py",
+      " M src/experiment/ablation.py",
+      " M src/experiment/robustness.py",
+      " M src/experiment/sensitivity.py",
+      " M src/io/cli.py",
+      " M src/io/export_figures.py",
+      " M src/solver/common/fleet_assignment.py",
+      " M src/solver/q1/alns_q1.py",
+      " M src/solver/q1/exact_repair_q1.py",
+      " M src/solver/q1/local_search_q1.py",
+      " M src/solver/q2/alns_q2.py",
+      " M src/solver/q2/policy_rules.py",
+      " M src/solver/q2/targeted_repair_q2.py",
+      " M src/solver/q3/real_time_alns.py",
+      " M src/solver/q3/rolling_horizon.py",
+      " M tests/test_fleet_assignment.py",
+      " M tests/test_route_evaluator.py",
+      " M tests/test_travel_time.py",
+      "?? configs/events_high.json",
+      "?? configs/events_low.json",
+      "?? configs/events_mid.json",
+      "?? requirements.txt",
+      "?? src/experiment/formal_run.py",
+      "?? src/io/paper_outputs.py",
+      "?? src/io/q3_metrics.py",
+      "?? src/io/validation.py",
+      "?? tests/test_formal_validation.py",
+      "?? tests/test_policy_and_dynamic_details.py",
+      "?? tests/test_q1_enhancements.py"
+    ]
+  },
+  "best_q1_seed": 11,
+  "best_q1_cost": 128368.83937214497,
+  "q1_multi_seed_summary": "outputs/formal_runs/multi_seed_summary.csv",
+  "q1_multi_seed_aggregate": "outputs/formal_runs/multi_seed_aggregate.csv",
+  "q2_total_cost": 146683.4463160926,
+  "q2_multi_seed": {},
+  "q3": {
+    "event_file": "configs/events_case_01.json",
+    "event_count": 4,
+    "final_cost": 139578.0509647315,
+    "final_emission": 15643.512460242135,
+    "globally_feasible": true,
+    "stability_summary": {
+      "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+      "event_count": 4,
+      "initial_total_cost": 146683.4463160926,
+      "final_total_cost": 139578.0509647315,
+      "final_minus_initial_cost": -7105.395351361105,
+      "cumulative_delta_cost": -7105.395351361105,
+      "cumulative_abs_delta_cost": 7105.395351361105,
+      "cumulative_delta_cost_consistency_error": 0.0,
+      "initial_route_count": 174,
+      "final_route_count": 174,
+      "final_route_count_delta": 0,
+      "final_total_emission": 15643.512460242135,
+      "final_used_vehicle_count": {
+        "F3000": 60,
+        "F1500": 50,
+        "F1250": 39,
+        "E3000": 10,
+        "E1250": 15
+      },
+      "final_globally_feasible": true,
+      "cumulative_changed_task_count": 96.0,
+      "max_event_changed_task_count": 58.0,
+      "cumulative_changed_piece_count": 597.0,
+      "max_event_changed_piece_count": 391.0,
+      "cumulative_changed_route_count": 105.0,
+      "max_event_changed_route_count": 61.0,
+      "cumulative_new_route_count": 0.0,
+      "max_event_new_route_count": 0.0,
+      "cumulative_new_task_count": 1.0,
+      "max_event_new_task_count": 1.0,
+      "cumulative_existing_task_eta_change_total": 22001.74463381895,
+      "max_event_existing_task_eta_change_total": 12504.116270803675,
+      "cumulative_existing_task_service_start_change_total": 6132.225531613647,
+      "max_event_existing_task_service_start_change_total": 3029.114196617526,
+      "cumulative_new_task_eta_total": 85.20157136208543,
+      "max_event_new_task_eta_total": 85.20157136208543,
+      "average_event_stable_task_rate": 0.9174220879251096,
+      "min_event_stable_task_rate": 0.8006872852233677,
+      "last_event_id": "E003",
+      "cumulative_new_task_eta_avg": 85.20157136208543
+    }
+  },
+  "experiments": {
+    "robustness": {
+      "mean_cost": 128483.73482663033,
+      "std_cost": 421.02408015711313,
+      "p95_cost": 129069.04706823875,
+      "mean_emission": 12779.482510992257,
+      "late_probability": 1.0,
+      "cvar95_cost": 129221.27896968693,
+      "mean_late_minutes": 926.123519319596,
+      "p95_late_minutes": 1439.1236126796407,
+      "max_late_minutes": 1752.729012506187,
+      "mean_late_task_count": 23.095,
+      "mean_late_customer_count": 17.765
+    },
+    "sensitivity": {
+      "scenarios": [
+        {
+          "green_mode": "strict_radius_10",
+          "total_cost": 144575.1867802822,
+          "total_emission": 16485.496425597194,
+          "route_count": 170,
+          "fuel_route_count": 145,
+          "ev_route_count": 25,
+          "late_cost": 1126.5975916244156,
+          "feasible": true
+        },
+        {
+          "green_mode": "nearest_30",
+          "total_cost": 145090.51222505953,
+          "total_emission": 16548.969112993014,
+          "route_count": 169,
+          "fuel_route_count": 144,
+          "ev_route_count": 25,
+          "late_cost": 2167.0898776474432,
+          "feasible": true
+        }
+      ],
+      "carbon_price": [
+        {
+          "carbon_price": 0.0,
+          "total_cost": 133145.4557093067,
+          "total_emission": 16410.14224145794,
+          "route_count": 169,
+          "fuel_route_count": 144,
+          "ev_route_count": 25,
+          "late_cost": 1126.5975916244156,
+          "feasible": true
+        },
+        {
+          "carbon_price": 0.3,
+          "total_cost": 138758.41659094286,
+          "total_emission": 16470.204429212376,
+          "route_count": 170,
+          "fuel_route_count": 145,
+          "ev_route_count": 25,
+          "late_cost": 1126.5975916244156,
+          "feasible": true
+        },
+        {
+          "carbon_price": 0.65,
+          "total_cost": 145782.52895627223,
+          "total_emission": 16998.445515702853,
+          "route_count": 173,
+          "fuel_route_count": 148,
+          "ev_route_count": 25,
+          "late_cost": 984.8860520568971,
+          "feasible": true
+        },
+        {
+          "carbon_price": 1.0,
+          "total_cost": 150947.9396290445,
+          "total_emission": 16898.997443439224,
+          "route_count": 172,
+          "fuel_route_count": 147,
+          "ev_route_count": 25,
+          "late_cost": 1006.7180397384891,
+          "feasible": true
+        },
+        {
+          "carbon_price": 2.0,
+          "total_cost": 167382.39687850745,
+          "total_emission": 16201.686487821333,
+          "route_count": 176,
+          "fuel_route_count": 151,
+          "ev_route_count": 25,
+          "late_cost": 605.0147863843781,
+          "feasible": true
+        }
+      ],
+      "ev_capacity": [
+        {
+          "ev_count_multiplier": 1.0,
+          "total_cost": 141864.1634647699,
+          "total_emission": 16131.102902948804,
+          "route_count": 172,
+          "ev_used": 25,
+          "feasible": true
+        },
+        {
+          "ev_count_multiplier": 1.5,
+          "total_cost": 133049.8711298429,
+          "total_emission": 13796.849787584562,
+          "route_count": 171,
+          "ev_used": 37,
+          "feasible": true
+        },
+        {
+          "ev_count_multiplier": 2.0,
+          "total_cost": 123169.93153724988,
+          "total_emission": 12472.124542903575,
+          "route_count": 156,
+          "ev_used": 50,
+          "feasible": true
+        }
+      ],
+      "late_penalty": [
+        {
+          "late_cost_per_hour": 50.0,
+          "total_cost": 146943.80655471867,
+          "total_emission": 16900.70517051256,
+          "route_count": 176,
+          "fuel_route_count": 151,
+          "ev_route_count": 25,
+          "late_cost": 608.3353656562432,
+          "feasible": true
+        },
+        {
+          "late_cost_per_hour": 80.0,
+          "total_cost": 149267.3303723297,
+          "total_emission": 17056.90876336253,
+          "route_count": 177,
+          "fuel_route_count": 152,
+          "ev_route_count": 25,
+          "late_cost": 1532.1627001490424,
+          "feasible": true
+        },
+        {
+          "late_cost_per_hour": 100.0,
+          "total_cost": 146379.99579112354,
+          "total_emission": 16799.797984082925,
+          "route_count": 174,
+          "fuel_route_count": 149,
+          "ev_route_count": 25,
+          "late_cost": 1965.53407670576,
+          "feasible": true
+        }
+      ],
+      "tail_speed": [
+        {
+          "tail_speed_mode": "realistic_evening",
+          "total_cost": 144574.83229162774,
+          "total_emission": 16485.39898048029,
+          "route_count": 170,
+          "fuel_route_count": 145,
+          "ev_route_count": 25,
+          "late_cost": 1126.5975916244156,
+          "feasible": true
+        },
+        {
+          "tail_speed_mode": "normal_after_17",
+          "total_cost": 143828.04674490623,
+          "total_emission": 16406.966259810153,
+          "route_count": 173,
+          "fuel_route_count": 148,
+          "ev_route_count": 25,
+          "late_cost": 418.1024707939444,
+          "feasible": true
+        },
+        {
+          "tail_speed_mode": "congested_after_17",
+          "total_cost": 147296.07437621485,
+          "total_emission": 17047.90023793067,
+          "route_count": 169,
+          "fuel_route_count": 144,
+          "ev_route_count": 25,
+          "late_cost": 2906.7955099472097,
+          "feasible": true
+        },
+        {
+          "tail_speed_mode": "smooth_after_17",
+          "total_cost": 142824.7155018599,
+          "total_emission": 16236.875369021736,
+          "route_count": 169,
+          "fuel_route_count": 144,
+          "ev_route_count": 25,
+          "late_cost": 228.50079128203527,
+          "feasible": true
+        }
+      ]
+    },
+    "ablation": {
+      "experiments": [
+        {
+          "experiment_name": "main_method",
+          "total_cost": 148038.4720959561,
+          "total_emission": 16886.495318877838,
+          "route_count": 179,
+          "feasible": true,
+          "runtime_sec": 71.457,
+          "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+          "delta_cost_pct": 0.0
+        },
+        {
+          "experiment_name": "no_runtime_refinement",
+          "total_cost": 79780.33380885136,
+          "total_emission": 6984.598425057461,
+          "route_count": 109,
+          "feasible": true,
+          "runtime_sec": 37.703,
+          "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+          "delta_cost_pct": -0.46108377991675664
+        },
+        {
+          "experiment_name": "greedy_fleet_assignment",
+          "total_cost": 1000000000000.0,
+          "total_emission": 3938.532880918301,
+          "route_count": 148,
+          "feasible": false,
+          "runtime_sec": 74.132,
+          "violation_summary": "{\"fleet_violations\": {\"__assignment_failed__\": 19}, \"route_violation_codes\": {}, \"assignment_failed\": true}",
+          "delta_cost_pct": 6754999.8172998205
+        },
+        {
+          "experiment_name": "no_local_search",
+          "total_cost": 146908.14764630722,
+          "total_emission": 17162.069384042243,
+          "route_count": 174,
+          "feasible": true,
+          "runtime_sec": 28.795,
+          "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+          "delta_cost_pct": -0.0076353425811921324
+        },
+        {
+          "experiment_name": "no_exact_repair",
+          "total_cost": 147726.1864708754,
+          "total_emission": 16932.056085761185,
+          "route_count": 178,
+          "feasible": true,
+          "runtime_sec": 74.647,
+          "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+          "delta_cost_pct": -0.002109489652651076
+        },
+        {
+          "experiment_name": "no_targeted_repair",
+          "total_cost": 144683.87125600918,
+          "total_emission": 16520.20756068847,
+          "route_count": 170,
+          "feasible": true,
+          "runtime_sec": 73.154,
+          "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+          "delta_cost_pct": -0.022660331415556064
+        },
+        {
+          "experiment_name": "no_stability_penalty",
+          "total_cost": 143892.42422851725,
+          "total_emission": 16501.659200740003,
+          "route_count": 172,
+          "feasible": true,
+          "runtime_sec": 68.725,
+          "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+          "delta_cost_pct": -0.02800655673311356
+        }
+      ]
+    },
+    "dynamic_scenarios": {
+      "low": {
+        "event_file": "configs/events_low.json",
+        "event_count": 2,
+        "final_cost": 140623.97459452282,
+        "final_emission": 15751.241215585853,
+        "globally_feasible": true,
+        "stability_summary": {
+          "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+          "event_count": 2,
+          "initial_total_cost": 146683.4463160926,
+          "final_total_cost": 140623.97459452282,
+          "final_minus_initial_cost": -6059.471721569775,
+          "cumulative_delta_cost": -6059.471721569775,
+          "cumulative_abs_delta_cost": 6059.471721569775,
+          "cumulative_delta_cost_consistency_error": 0.0,
+          "initial_route_count": 174,
+          "final_route_count": 174,
+          "final_route_count_delta": 0,
+          "final_total_emission": 15751.241215585853,
+          "final_used_vehicle_count": {
+            "F3000": 60,
+            "F1500": 50,
+            "F1250": 39,
+            "E3000": 10,
+            "E1250": 15
+          },
+          "final_globally_feasible": true,
+          "cumulative_changed_task_count": 71.0,
+          "max_event_changed_task_count": 43.0,
+          "cumulative_changed_piece_count": 531.0,
+          "max_event_changed_piece_count": 368.0,
+          "cumulative_changed_route_count": 89.0,
+          "max_event_changed_route_count": 54.0,
+          "cumulative_new_route_count": 0.0,
+          "max_event_new_route_count": 0.0,
+          "cumulative_new_task_count": 1.0,
+          "max_event_new_task_count": 1.0,
+          "cumulative_existing_task_eta_change_total": 16323.715898616112,
+          "max_event_existing_task_eta_change_total": 10953.03147489119,
+          "cumulative_existing_task_service_start_change_total": 3880.0331642053347,
+          "max_event_existing_task_service_start_change_total": 2922.532680177602,
+          "cumulative_new_task_eta_total": 313.7568249380888,
+          "max_event_new_task_eta_total": 313.7568249380888,
+          "average_event_stable_task_rate": 0.8775862068965518,
+          "min_event_stable_task_rate": 0.8517241379310345,
+          "last_event_id": "L002",
+          "cumulative_new_task_eta_avg": 313.7568249380888
+        }
+      },
+      "mid": {
+        "event_file": "configs/events_mid.json",
+        "event_count": 3,
+        "final_cost": 139199.36623656887,
+        "final_emission": 15470.45143484373,
+        "globally_feasible": true,
+        "stability_summary": {
+          "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+          "event_count": 3,
+          "initial_total_cost": 146683.4463160926,
+          "final_total_cost": 139199.36623656887,
+          "final_minus_initial_cost": -7484.08007952373,
+          "cumulative_delta_cost": -7484.08007952373,
+          "cumulative_abs_delta_cost": 7803.637724406144,
+          "cumulative_delta_cost_consistency_error": 0.0,
+          "initial_route_count": 174,
+          "final_route_count": 174,
+          "final_route_count_delta": 0,
+          "final_total_emission": 15470.45143484373,
+          "final_used_vehicle_count": {
+            "F3000": 60,
+            "F1500": 50,
+            "F1250": 39,
+            "E3000": 10,
+            "E1250": 15
+          },
+          "final_globally_feasible": true,
+          "cumulative_changed_task_count": 79.0,
+          "max_event_changed_task_count": 67.0,
+          "cumulative_changed_piece_count": 562.0,
+          "max_event_changed_piece_count": 501.0,
+          "cumulative_changed_route_count": 74.0,
+          "max_event_changed_route_count": 58.0,
+          "cumulative_new_route_count": 0.0,
+          "max_event_new_route_count": 0.0,
+          "cumulative_new_task_count": 1.0,
+          "max_event_new_task_count": 1.0,
+          "cumulative_existing_task_eta_change_total": 14421.183733085523,
+          "max_event_existing_task_eta_change_total": 11096.478089264585,
+          "cumulative_existing_task_service_start_change_total": 4012.2640531120333,
+          "max_event_existing_task_service_start_change_total": 3246.783134784774,
+          "cumulative_new_task_eta_total": 85.20157136208543,
+          "max_event_new_task_eta_total": 85.20157136208543,
+          "average_event_stable_task_rate": 0.909460046608998,
+          "min_event_stable_task_rate": 0.7697594501718213,
+          "last_event_id": "M003",
+          "cumulative_new_task_eta_avg": 85.20157136208543
+        }
+      },
+      "high": {
+        "event_file": "configs/events_high.json",
+        "event_count": 4,
+        "final_cost": 138492.21632171443,
+        "final_emission": 15312.64109599379,
+        "globally_feasible": true,
+        "stability_summary": {
+          "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+          "event_count": 4,
+          "initial_total_cost": 146683.4463160926,
+          "final_total_cost": 138492.21632171443,
+          "final_minus_initial_cost": -8191.229994378169,
+          "cumulative_delta_cost": -8191.229994378169,
+          "cumulative_abs_delta_cost": 8592.896661044855,
+          "cumulative_delta_cost_consistency_error": 0.0,
+          "initial_route_count": 174,
+          "final_route_count": 174,
+          "final_route_count_delta": 0,
+          "final_total_emission": 15312.64109599379,
+          "final_used_vehicle_count": {
+            "F3000": 60,
+            "F1500": 50,
+            "F1250": 39,
+            "E3000": 10,
+            "E1250": 15
+          },
+          "final_globally_feasible": true,
+          "cumulative_changed_task_count": 152.0,
+          "max_event_changed_task_count": 92.0,
+          "cumulative_changed_piece_count": 1027.0,
+          "max_event_changed_piece_count": 664.0,
+          "cumulative_changed_route_count": 131.0,
+          "max_event_changed_route_count": 67.0,
+          "cumulative_new_route_count": 0.0,
+          "max_event_new_route_count": 0.0,
+          "cumulative_new_task_count": 1.0,
+          "max_event_new_task_count": 1.0,
+          "cumulative_existing_task_eta_change_total": 27573.05033885669,
+          "max_event_existing_task_eta_change_total": 14687.433314448634,
+          "cumulative_existing_task_service_start_change_total": 6251.064536077554,
+          "max_event_existing_task_service_start_change_total": 3537.4734248943264,
+          "cumulative_new_task_eta_total": 85.20157136208543,
+          "max_event_new_task_eta_total": 85.20157136208543,
+          "average_event_stable_task_rate": 0.8692380613816804,
+          "min_event_stable_task_rate": 0.6838487972508591,
+          "last_event_id": "H004",
+          "cumulative_new_task_eta_avg": 85.20157136208543
+        }
+      }
+    }
+  },
+  "paper_outputs": {
+    "paper_tables": [
+      "outputs/paper_tables/data_audit_summary.csv",
+      "outputs/paper_tables/green_customers.csv",
+      "outputs/paper_tables/main_results_q1_q2_q3.csv",
+      "outputs/paper_tables/q1_vehicle_usage.csv",
+      "outputs/paper_tables/q1_cost_breakdown_summary.csv",
+      "outputs/paper_tables/q2_cost_breakdown_summary.csv",
+      "outputs/paper_tables/q1_q2_full_comparison.csv",
+      "outputs/paper_tables/green_task_reassignment.csv",
+      "outputs/paper_tables/q2_policy_compliance.csv",
+      "outputs/paper_tables/policy_repair_diagnostics.json",
+      "outputs/paper_tables/q3_event_response_table.csv",
+      "outputs/paper_tables/validation_summary.csv",
+      "outputs/paper_tables/multi_seed_summary.csv",
+      "outputs/paper_tables/lower_bound_gap.csv"
+    ],
+    "paper_figures": [
+      "outputs/paper_figures/fig_framework_ttg_sagd.png",
+      "outputs/paper_figures/fig_traceable_task_granulation.png",
+      "outputs/paper_figures/fig_green_cost_kernel.png",
+      "outputs/paper_figures/q1_convergence.png",
+      "outputs/paper_figures/fig_q1_q2_cost_stack.png",
+      "outputs/paper_figures/fig_q1_q2_vehicle_structure.png",
+      "outputs/paper_figures/fig_robustness_cost_distribution.png",
+      "outputs/paper_figures/fig_sensitivity_overview.png",
+      "outputs/paper_figures/fig_q3_event_waterfall.png",
+      "outputs/paper_figures/fig_q3_stable_rate.png"
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "table_data_audit",
+        "path": "outputs/paper_tables/data_audit_summary.csv",
+        "source_files": [
+          "data/processed/audit_report.json"
+        ],
+        "problem": "data",
+        "target_section": "数据审计",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_green_customers",
+        "path": "outputs/paper_tables/green_customers.csv",
+        "source_files": [
+          "data/processed/customers_master.csv"
+        ],
+        "problem": "data",
+        "target_section": "数据审计",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q1_main_result",
+        "path": "outputs/paper_tables/main_results_q1_q2_q3.csv",
+        "source_files": [
+          "outputs/q1",
+          "outputs/q2",
+          "outputs/q3"
+        ],
+        "problem": "Q1/Q2/Q3",
+        "target_section": "结果章节",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q1_vehicle_usage",
+        "path": "outputs/paper_tables/q1_vehicle_usage.csv",
+        "source_files": [
+          "outputs/q1/route_table.csv"
+        ],
+        "problem": "Q1",
+        "target_section": "问题一结果",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q1_cost_breakdown",
+        "path": "outputs/paper_tables/q1_cost_breakdown_summary.csv",
+        "source_files": [
+          "outputs/q1/cost_breakdown.csv"
+        ],
+        "problem": "Q1",
+        "target_section": "成本构成",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q2_cost_breakdown",
+        "path": "outputs/paper_tables/q2_cost_breakdown_summary.csv",
+        "source_files": [
+          "outputs/q2/cost_breakdown.csv"
+        ],
+        "problem": "Q2",
+        "target_section": "成本构成",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q2_policy_impact",
+        "path": "outputs/paper_tables/q1_q2_full_comparison.csv",
+        "source_files": [
+          "outputs/q1",
+          "outputs/q2"
+        ],
+        "problem": "Q2",
+        "target_section": "政策影响",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q2_green_reassignment",
+        "path": "outputs/paper_tables/green_task_reassignment.csv",
+        "source_files": [
+          "outputs/q1/stop_table.csv",
+          "outputs/q2/stop_table.csv"
+        ],
+        "problem": "Q2",
+        "target_section": "政策合规",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q2_policy_compliance",
+        "path": "outputs/paper_tables/q2_policy_compliance.csv",
+        "source_files": [
+          "outputs/q2/stop_table.csv"
+        ],
+        "problem": "Q2",
+        "target_section": "政策合规",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q2_policy_diagnostics",
+        "path": "outputs/paper_tables/policy_repair_diagnostics.json",
+        "source_files": [
+          "outputs/q2/best_solution.json"
+        ],
+        "problem": "Q2",
+        "target_section": "政策诊断",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_q3_event_response",
+        "path": "outputs/paper_tables/q3_event_response_table.csv",
+        "source_files": [
+          "outputs/q3/event_response_table.json"
+        ],
+        "problem": "Q3",
+        "target_section": "动态结果",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_validation_summary",
+        "path": "outputs/paper_tables/validation_summary.csv",
+        "source_files": [
+          "outputs/final_validation_report.json"
+        ],
+        "problem": "validation",
+        "target_section": "模型验证",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_multiseed_summary",
+        "path": "outputs/paper_tables/multi_seed_summary.csv",
+        "source_files": [
+          "outputs/formal_runs/multi_seed_summary.csv"
+        ],
+        "problem": "experiment",
+        "target_section": "多 seed",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "table_lower_bound_gap",
+        "path": "outputs/paper_tables/lower_bound_gap.csv",
+        "source_files": [
+          "outputs/lower_bound_gap.json"
+        ],
+        "problem": "experiment",
+        "target_section": "下界 gap",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_framework_ttg_sagd",
+        "path": "outputs/paper_figures/fig_framework_ttg_sagd.png",
+        "source_files": [],
+        "problem": "method",
+        "target_section": "方法章节",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_traceable_task_granulation",
+        "path": "outputs/paper_figures/fig_traceable_task_granulation.png",
+        "source_files": [],
+        "problem": "method",
+        "target_section": "方法章节",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_green_cost_kernel",
+        "path": "outputs/paper_figures/fig_green_cost_kernel.png",
+        "source_files": [],
+        "problem": "method",
+        "target_section": "方法章节",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_q1_convergence",
+        "path": "outputs/paper_figures/q1_convergence.png",
+        "source_files": [
+          "outputs/q1/best_solution.json"
+        ],
+        "problem": "Q1",
+        "target_section": "收敛曲线",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_q1_q2_cost_stack",
+        "path": "outputs/paper_figures/fig_q1_q2_cost_stack.png",
+        "source_files": [],
+        "problem": "Q2",
+        "target_section": "成本构成",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_q1_q2_vehicle_structure",
+        "path": "outputs/paper_figures/fig_q1_q2_vehicle_structure.png",
+        "source_files": [],
+        "problem": "Q2",
+        "target_section": "车辆结构",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_robustness_cost_distribution",
+        "path": "outputs/paper_figures/fig_robustness_cost_distribution.png",
+        "source_files": [],
+        "problem": "experiment",
+        "target_section": "鲁棒性",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_sensitivity",
+        "path": "outputs/paper_figures/fig_sensitivity_overview.png",
+        "source_files": [],
+        "problem": "experiment",
+        "target_section": "敏感性",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_q3_event_waterfall",
+        "path": "outputs/paper_figures/fig_q3_event_waterfall.png",
+        "source_files": [
+          "outputs/q3/event_response_table.json"
+        ],
+        "problem": "Q3",
+        "target_section": "动态结果",
+        "status": "ready",
+        "notes": ""
+      },
+      {
+        "artifact_id": "figure_q3_stable_rate",
+        "path": "outputs/paper_figures/fig_q3_stable_rate.png",
+        "source_files": [
+          "outputs/q3/event_response_table.json"
+        ],
+        "problem": "Q3",
+        "target_section": "动态结果",
+        "status": "ready",
+        "notes": ""
+      }
+    ],
+    "table_index": "outputs/paper_tables/table_index.csv",
+    "figure_index": "outputs/paper_figures/figure_index.csv",
+    "coverage": "outputs/paper_requirements_coverage.csv",
+    "manifest_path": "outputs/paper_artifacts_manifest.json"
+  },
+  "stage_durations_sec": {
+    "q1_multi_seed": 514.718,
+    "q2_warm_start": 595.789,
+    "q3_case_01": 67.663,
+    "experiments": 1877.912,
+    "export_paper": 6.416,
+    "validate_results": 0.176
+  },
+  "total_runtime_sec": 3065.223,
+  "validation": {
+    "is_valid": true,
+    "passed_count": 51,
+    "failed_count": 0,
+    "report_path": "outputs/final_validation_report.json"
+  }
+}

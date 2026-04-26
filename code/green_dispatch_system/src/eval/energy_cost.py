@@ -43,4 +43,3 @@ def accumulate_arc_costs(
         cost_breakdown.total_emission_kg += emission
         cost_breakdown.total_distance_km += segment.distance_km
         cost_breakdown.total_travel_min += segment.duration_min
-

@@ -1,0 +1,22 @@
+﻿item,value
+raw_coordinate_file,../../附件/客户坐标信息.xlsx
+raw_time_window_file,../../附件/时间窗.xlsx
+raw_order_file,../../附件/订单信息.xlsx
+raw_distance_file,../../附件/距离矩阵.xlsx
+raw_total_weight,285122.64681999997
+raw_total_volume,772.431
+clean_total_weight,286205.7368516206
+clean_total_volume,780.963966063734
+missing_weight_count,14
+missing_volume_count,16
+oversize_raw_order_count,2
+piece_count,2171
+virtual_task_count,149
+customer_count,98
+customers_with_orders,88
+green_customer_count_strict,15
+green_customer_count_top30,30
+green_customers_strict,"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]"
+nearest_30_customers,"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 25, 31, 33, 34, 48, 53, 62, 74, 76, 78, 85, 96, 97]"
+processed_files,"{'customers_master': 'data/processed/customers_master.csv', 'orders_clean': 'data/processed/orders_clean.csv', 'shipment_pieces': 'data/processed/shipment_pieces.csv', 'virtual_tasks': 'data/processed/virtual_tasks.csv', 'distance_matrix': 'data/processed/distance_matrix.csv', 'node_coordinates': 'data/processed/node_coordinates.csv'}"
+depot,"{'node_id': 0, 'x_km': 20.0, 'y_km': 20.0}"

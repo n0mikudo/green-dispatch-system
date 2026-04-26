@@ -1,0 +1,74 @@
+{
+  "experiments": [
+    {
+      "experiment_name": "main_method",
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "feasible": true,
+      "runtime_sec": 4.907,
+      "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+      "delta_cost_pct": 0.0
+    },
+    {
+      "experiment_name": "no_runtime_refinement",
+      "total_cost": 93207.86427075726,
+      "total_emission": 8110.393027382886,
+      "route_count": 126,
+      "feasible": true,
+      "runtime_sec": 0.622,
+      "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+      "delta_cost_pct": -0.4059012960058388
+    },
+    {
+      "experiment_name": "greedy_fleet_assignment",
+      "total_cost": 1000000000000.0,
+      "total_emission": 4730.445902674087,
+      "route_count": 185,
+      "feasible": false,
+      "runtime_sec": 4.584,
+      "violation_summary": "{\"fleet_violations\": {\"__assignment_failed__\": 44}, \"route_violation_codes\": {}, \"assignment_failed\": true}",
+      "delta_cost_pct": 6373910.779250496
+    },
+    {
+      "experiment_name": "no_local_search",
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "feasible": true,
+      "runtime_sec": 4.967,
+      "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+      "delta_cost_pct": 0.0
+    },
+    {
+      "experiment_name": "no_exact_repair",
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "feasible": true,
+      "runtime_sec": 4.704,
+      "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+      "delta_cost_pct": 0.0
+    },
+    {
+      "experiment_name": "no_targeted_repair",
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "feasible": true,
+      "runtime_sec": 4.806,
+      "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+      "delta_cost_pct": 0.0
+    },
+    {
+      "experiment_name": "no_stability_penalty",
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "feasible": true,
+      "runtime_sec": 4.763,
+      "violation_summary": "{\"fleet_violations\": {}, \"route_violation_codes\": {}, \"assignment_failed\": false}",
+      "delta_cost_pct": 0.0
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "scenarios": [
+    {
+      "green_mode": "strict_radius_10",
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    },
+    {
+      "green_mode": "nearest_30",
+      "total_cost": 158385.29329649635,
+      "total_emission": 18219.72469365536,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 2153.445860556872,
+      "feasible": true
+    }
+  ],
+  "carbon_price": [
+    {
+      "carbon_price": 0.0,
+      "total_cost": 145169.40953796846,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    },
+    {
+      "carbon_price": 0.3,
+      "total_cost": 150578.69421730944,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    },
+    {
+      "carbon_price": 0.65,
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    },
+    {
+      "carbon_price": 1.0,
+      "total_cost": 163200.35846910512,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    },
+    {
+      "carbon_price": 2.0,
+      "total_cost": 181231.3074002418,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    }
+  ],
+  "ev_capacity": [
+    {
+      "ev_count_multiplier": 1.0,
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "ev_used": 25,
+      "feasible": true
+    },
+    {
+      "ev_count_multiplier": 1.5,
+      "total_cost": 159687.29810394163,
+      "total_emission": 17116.518127731902,
+      "route_count": 197,
+      "ev_used": 37,
+      "feasible": true
+    },
+    {
+      "ev_count_multiplier": 2.0,
+      "total_cost": 161541.74041448097,
+      "total_emission": 14910.255752194029,
+      "route_count": 210,
+      "ev_used": 50,
+      "feasible": true
+    }
+  ],
+  "late_penalty": [
+    {
+      "late_cost_per_hour": 50.0,
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    },
+    {
+      "late_cost_per_hour": 80.0,
+      "total_cost": 157557.2984879276,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1780.7257192541508,
+      "feasible": true
+    },
+    {
+      "late_cost_per_hour": 100.0,
+      "total_cost": 158002.47991774115,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 2225.9071490676884,
+      "feasible": true
+    }
+  ],
+  "tail_speed": [
+    {
+      "tail_speed_mode": "realistic_evening",
+      "total_cost": 156889.52634320728,
+      "total_emission": 18030.948931136678,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 1112.9535745338442,
+      "feasible": true
+    },
+    {
+      "tail_speed_mode": "normal_after_17",
+      "total_cost": 156291.81899062535,
+      "total_emission": 17951.165953439635,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 424.76875580284957,
+      "feasible": true
+    },
+    {
+      "tail_speed_mode": "congested_after_17",
+      "total_cost": 162725.28410752234,
+      "total_emission": 18524.273927943912,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 5187.572268539091,
+      "feasible": true
+    },
+    {
+      "tail_speed_mode": "smooth_after_17",
+      "total_cost": 155916.83904628936,
+      "total_emission": 17861.707912639282,
+      "route_count": 185,
+      "fuel_route_count": 160,
+      "ev_route_count": 25,
+      "late_cost": 214.85677419146384,
+      "feasible": true
+    }
+  ]
+}

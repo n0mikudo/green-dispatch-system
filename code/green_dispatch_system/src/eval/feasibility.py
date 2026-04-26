@@ -54,7 +54,9 @@ def evaluate_solution(
         baseline_task_to_route = {}
         baseline_task_to_arrival = {}
         baseline_task_to_service_start = {}
+        baseline_route_sequences = {}
         for route in baseline_solution.routes:
+            baseline_route_sequences[route.route_id] = list(route.task_sequence)
             for stop in route.stops:
                 baseline_task_to_route[stop.task_id] = route.route_id
                 baseline_task_to_arrival[stop.task_id] = stop.arrival_min
@@ -69,11 +71,14 @@ def evaluate_solution(
         new_task_ids: set[str] = set()
         new_task_eta_total = 0.0
         new_route_ids = set(plan.route_id for plan in route_plans) - set(baseline_solution.route_ids)
+        unchanged_existing_task_count = 0
         for route in route_plans:
             for stop in route.stops:
                 if stop.task_id in baseline_task_to_route:
                     if baseline_task_to_route.get(stop.task_id) != route.route_id:
                         changed_task_ids.add(stop.task_id)
+                    else:
+                        unchanged_existing_task_count += 1
                     existing_task_eta_change_total += abs(stop.arrival_min - baseline_task_to_arrival[stop.task_id])
                     existing_task_service_start_change_total += abs(
                         stop.service_start_min - baseline_task_to_service_start[stop.task_id]
@@ -98,6 +103,14 @@ def evaluate_solution(
         meta["new_task_eta_avg"] = new_task_eta_total / len(new_task_ids) if new_task_ids else 0.0
         meta["eta_change_total"] = existing_task_eta_change_total
         meta["new_route_count"] = len(new_route_ids)
+        changed_route_ids = {
+            route.route_id
+            for route in route_plans
+            if baseline_route_sequences.get(route.route_id) != list(route.task_sequence)
+        }
+        meta["changed_route_count"] = len(changed_route_ids)
+        existing_task_count = len(baseline_task_to_route)
+        meta["stable_task_rate"] = unchanged_existing_task_count / existing_task_count if existing_task_count else 1.0
 
     return StaticSolution(
         solution_id=solution_id,

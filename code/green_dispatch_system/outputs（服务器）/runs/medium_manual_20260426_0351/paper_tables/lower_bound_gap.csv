@@ -1,0 +1,2 @@
+﻿total_weight,total_volume,capacity_vehicle_lower_bound,customer_visit_lower_bound,green_ev_vehicle_lower_bound,fixed_cost_lower_bound,q1_route_count,q1_total_cost,fixed_cost_lb_gap_ratio,note
+286205.7368516206,780.963966063734,96,149,11,38400.0,158,128368.83937214497,2.342938525316275,Capacity/customer/greenEV lower bounds are conservative; route-pool LP is marked optional.

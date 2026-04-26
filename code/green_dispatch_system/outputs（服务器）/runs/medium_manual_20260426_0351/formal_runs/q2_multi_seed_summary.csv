@@ -1,0 +1,2 @@
+﻿seed,q2_seed,total_cost,total_emission,route_count,globally_feasible,fallback_used,final_solution_source,runtime_sec
+11,111,141864.5015610415,14244.920202039037,166,True,False,policy_enforced_retry,4.377

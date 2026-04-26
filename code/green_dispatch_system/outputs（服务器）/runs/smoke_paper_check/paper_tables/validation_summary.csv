@@ -1,0 +1,52 @@
+﻿name,passed,detail
+processed.audit_report.json.exists_nonempty,True,
+processed.customers_master.csv.exists_nonempty,True,
+processed.orders_clean.csv.exists_nonempty,True,
+processed.shipment_pieces.csv.exists_nonempty,True,
+processed.virtual_tasks.csv.exists_nonempty,True,
+processed.distance_matrix.csv.exists_nonempty,True,
+processed.node_coordinates.csv.exists_nonempty,True,
+processed.green_count_strict_is_15,True,15
+processed.virtual_task_count_is_149,True,149
+processed.missing_counts_expected,True,
+q1.best_solution.json.exists_nonempty,True,
+q1.route_table.csv.exists_nonempty,True,
+q1.stop_table.csv.exists_nonempty,True,
+q1.cost_breakdown.csv.exists_nonempty,True,
+q1.summary_metrics.json.exists_nonempty,True,
+q1.run_meta.json.exists_nonempty,True,
+q1.feasibility_report.json.exists_nonempty,True,
+q1.globally_feasible,True,"{'solution_id': 'q1_seed_11', 'problem': 'q1', 'missing_piece_count': 0, 'duplicate_piece_count': 0, 'fleet_violations': {}, 'route_violation_codes': {}, 'is_globally_feasible': True}"
+q1.assignment_map_covers_routes,True,{'missing': []}
+q1.assignment_map_matches_vehicle_type,True,{'mismatch': []}
+q1.cost_breakdown_sums_to_summary,True,"{'cost_sum': 150361.02949459737, 'summary_total_cost': 150361.02949459737}"
+q2.best_solution.json.exists_nonempty,True,
+q2.route_table.csv.exists_nonempty,True,
+q2.stop_table.csv.exists_nonempty,True,
+q2.cost_breakdown.csv.exists_nonempty,True,
+q2.summary_metrics.json.exists_nonempty,True,
+q2.run_meta.json.exists_nonempty,True,
+q2.feasibility_report.json.exists_nonempty,True,
+q2.globally_feasible,True,"{'solution_id': 'q2_best', 'problem': 'q2', 'missing_piece_count': 0, 'duplicate_piece_count': 0, 'fleet_violations': {}, 'route_violation_codes': {}, 'is_globally_feasible': True}"
+q2.assignment_map_covers_routes,True,{'missing': []}
+q2.assignment_map_matches_vehicle_type,True,{'mismatch': []}
+q2.cost_breakdown_sums_to_summary,True,"{'cost_sum': 141864.5015610415, 'summary_total_cost': 141864.5015610415}"
+q3.best_solution.json.exists_nonempty,True,
+q3.route_table.csv.exists_nonempty,True,
+q3.stop_table.csv.exists_nonempty,True,
+q3.cost_breakdown.csv.exists_nonempty,True,
+q3.summary_metrics.json.exists_nonempty,True,
+q3.run_meta.json.exists_nonempty,True,
+q3.feasibility_report.json.exists_nonempty,True,
+q3.globally_feasible,True,"{'solution_id': 'q3_replanned', 'problem': 'q3', 'missing_piece_count': 0, 'duplicate_piece_count': 0, 'fleet_violations': {}, 'route_violation_codes': {}, 'is_globally_feasible': True}"
+q3.assignment_map_covers_routes,True,{'missing': []}
+q3.assignment_map_matches_vehicle_type,True,{'mismatch': []}
+q3.cost_breakdown_sums_to_summary,True,"{'cost_sum': 141947.66335549275, 'summary_total_cost': 141947.66335549275}"
+q2.green_task_service_all_policy_feasible,True,{'rows': 35}
+q3.event_metrics_reasonable,True,"{'bad_events': [], 'stop_count': 291}"
+q3.stability_event_count_matches_event_table,True,"{'stability_event_count': 4, 'event_rows': 4}"
+q3.event_rows_have_explicit_metric_scope,True,
+q3.cumulative_delta_cost_matches_stability,True,"{'event_sum': 83.16179445123998, 'stability': 83.16179445123998}"
+q3.final_total_cost_matches_summary_metrics,True,"{'stability_final_total_cost': 141947.66335549275, 'summary_total_cost': 141947.66335549275}"
+q3.cumulative_delta_cost_telescopes,True,{'error': 0.0}
+outputs.no_absolute_or_private_paths,True,{'files': []}

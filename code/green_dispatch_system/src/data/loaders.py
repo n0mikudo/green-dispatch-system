@@ -211,7 +211,8 @@ def load_eval_context(processed_dir: Path, config: dict[str, Any]) -> EvalContex
         if customer.is_green_top30
     }
 
-    tasks, pieces = refine_tasks_for_fleet(tasks, pieces, max_weight=1500.0, max_volume=10.8)
+    if bool(config.get("data", {}).get("runtime_refinement_enabled", True)):
+        tasks, pieces = refine_tasks_for_fleet(tasks, pieces, max_weight=1500.0, max_volume=10.8)
 
     return EvalContext(
         customers=customers,

@@ -1,0 +1,3 @@
+﻿green_mode,total_cost,total_emission,route_count,fuel_route_count,ev_route_count,late_cost,feasible
+strict_radius_10,144575.1867802822,16485.496425597194,170,145,25,1126.5975916244156,True
+nearest_30,145090.51222505953,16548.969112993014,169,144,25,2167.0898776474432,True

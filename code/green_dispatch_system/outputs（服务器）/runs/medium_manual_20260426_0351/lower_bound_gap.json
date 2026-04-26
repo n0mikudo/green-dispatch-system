@@ -1,0 +1,12 @@
+{
+  "total_weight": 286205.7368516206,
+  "total_volume": 780.963966063734,
+  "capacity_vehicle_lower_bound": 96,
+  "customer_visit_lower_bound": 149,
+  "green_ev_vehicle_lower_bound": 11,
+  "fixed_cost_lower_bound": 38400.0,
+  "q1_route_count": 158,
+  "q1_total_cost": 128368.83937214497,
+  "fixed_cost_lb_gap_ratio": 2.342938525316275,
+  "note": "Capacity/customer/greenEV lower bounds are conservative; route-pool LP is marked optional."
+}

@@ -1,0 +1,274 @@
+{
+  "profile": "medium",
+  "best_q1_seed": 11,
+  "best_q1_cost": 128368.83937214497,
+  "q1_multi_seed_summary": "outputs/formal_runs/multi_seed_summary.csv",
+  "q1_multi_seed_aggregate": "outputs/formal_runs/multi_seed_aggregate.csv",
+  "q2_total_cost": 144575.1867802822,
+  "q3": {
+    "event_file": "configs/events_case_01.json",
+    "event_count": 4,
+    "final_cost": 137775.38196792832,
+    "final_emission": 15091.266752969153,
+    "globally_feasible": true,
+    "stability_summary": {
+      "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+      "event_count": 4,
+      "initial_total_cost": 144575.1867802822,
+      "final_total_cost": 137775.38196792832,
+      "final_minus_initial_cost": -6799.80481235389,
+      "cumulative_delta_cost": -6799.80481235389,
+      "cumulative_abs_delta_cost": 6799.80481235389,
+      "cumulative_delta_cost_consistency_error": 0.0,
+      "initial_route_count": 170,
+      "final_route_count": 170,
+      "final_route_count_delta": 0,
+      "final_total_emission": 15091.266752969153,
+      "final_used_vehicle_count": {
+        "F3000": 60,
+        "F1500": 50,
+        "F1250": 35,
+        "E3000": 10,
+        "E1250": 15
+      },
+      "final_globally_feasible": true,
+      "cumulative_changed_task_count": 69.0,
+      "max_event_changed_task_count": 31.0,
+      "cumulative_changed_piece_count": 481.0,
+      "max_event_changed_piece_count": 238.0,
+      "cumulative_changed_route_count": 98.0,
+      "max_event_changed_route_count": 47.0,
+      "cumulative_new_route_count": 0.0,
+      "max_event_new_route_count": 0.0,
+      "cumulative_new_task_count": 1.0,
+      "max_event_new_task_count": 1.0,
+      "cumulative_existing_task_eta_change_total": 11107.624704969747,
+      "max_event_existing_task_eta_change_total": 6884.124711809313,
+      "cumulative_existing_task_service_start_change_total": 4084.1284721099296,
+      "max_event_existing_task_service_start_change_total": 1878.8091196348219,
+      "cumulative_new_task_eta_total": 85.20157136208543,
+      "max_event_new_task_eta_total": 85.20157136208543,
+      "average_event_stable_task_rate": 0.9406298139589999,
+      "min_event_stable_task_rate": 0.8931034482758621,
+      "last_event_id": "E003",
+      "cumulative_new_task_eta_avg": 85.20157136208543
+    }
+  },
+  "experiments": {
+    "robustness": {
+      "mean_cost": 128393.25788018461,
+      "std_cost": 462.1095913528274,
+      "p95_cost": 129111.28790534846,
+      "mean_emission": 12775.311901287394,
+      "late_probability": 1.0,
+      "cvar95_cost": 129328.04287681106
+    },
+    "sensitivity": {
+      "scenarios": [
+        {
+          "green_mode": "strict_radius_10",
+          "total_cost": 143804.75207427586,
+          "total_emission": 16408.136624277173,
+          "route_count": 169
+        },
+        {
+          "green_mode": "nearest_30",
+          "total_cost": 145625.54215346152,
+          "total_emission": 16554.897427441603,
+          "route_count": 170
+        }
+      ]
+    },
+    "ablation": {
+      "experiments": [
+        {
+          "departure_grid_min": 5,
+          "total_cost": 144575.1867802822,
+          "total_emission": 16485.496425597194
+        },
+        {
+          "departure_grid_min": 15,
+          "total_cost": 144575.1867802822,
+          "total_emission": 16485.496425597194
+        }
+      ]
+    },
+    "dynamic_scenarios": {
+      "low": {
+        "event_file": "configs/events_low.json",
+        "event_count": 2,
+        "final_cost": 139649.14609099424,
+        "final_emission": 15407.546247479899,
+        "globally_feasible": true,
+        "stability_summary": {
+          "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+          "event_count": 2,
+          "initial_total_cost": 144575.1867802822,
+          "final_total_cost": 139649.14609099424,
+          "final_minus_initial_cost": -4926.040689287969,
+          "cumulative_delta_cost": -4926.040689287969,
+          "cumulative_abs_delta_cost": 4926.040689287969,
+          "cumulative_delta_cost_consistency_error": 0.0,
+          "initial_route_count": 170,
+          "final_route_count": 170,
+          "final_route_count_delta": 0,
+          "final_total_emission": 15407.546247479899,
+          "final_used_vehicle_count": {
+            "F3000": 60,
+            "F1500": 50,
+            "F1250": 35,
+            "E3000": 10,
+            "E1250": 15
+          },
+          "final_globally_feasible": true,
+          "cumulative_changed_task_count": 41.0,
+          "max_event_changed_task_count": 22.0,
+          "cumulative_changed_piece_count": 330.0,
+          "max_event_changed_piece_count": 182.0,
+          "cumulative_changed_route_count": 64.0,
+          "max_event_changed_route_count": 35.0,
+          "cumulative_new_route_count": 0.0,
+          "max_event_new_route_count": 0.0,
+          "cumulative_new_task_count": 1.0,
+          "max_event_new_task_count": 1.0,
+          "cumulative_existing_task_eta_change_total": 9261.319475355343,
+          "max_event_existing_task_eta_change_total": 5644.222081487734,
+          "cumulative_existing_task_service_start_change_total": 1992.0193975730053,
+          "max_event_existing_task_service_start_change_total": 1237.864762159043,
+          "cumulative_new_task_eta_total": 313.7568249380888,
+          "max_event_new_task_eta_total": 313.7568249380888,
+          "average_event_stable_task_rate": 0.9293103448275861,
+          "min_event_stable_task_rate": 0.9241379310344827,
+          "last_event_id": "L002",
+          "cumulative_new_task_eta_avg": 313.7568249380888
+        }
+      },
+      "mid": {
+        "event_file": "configs/events_mid.json",
+        "event_count": 3,
+        "final_cost": 138547.32888330615,
+        "final_emission": 15269.119745878084,
+        "globally_feasible": true,
+        "stability_summary": {
+          "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+          "event_count": 3,
+          "initial_total_cost": 144575.1867802822,
+          "final_total_cost": 138547.32888330615,
+          "final_minus_initial_cost": -6027.8578969760565,
+          "cumulative_delta_cost": -6027.8578969760565,
+          "cumulative_abs_delta_cost": 6027.8578969760565,
+          "cumulative_delta_cost_consistency_error": 0.0,
+          "initial_route_count": 170,
+          "final_route_count": 170,
+          "final_route_count_delta": 0,
+          "final_total_emission": 15269.119745878084,
+          "final_used_vehicle_count": {
+            "F3000": 60,
+            "F1500": 50,
+            "F1250": 35,
+            "E3000": 10,
+            "E1250": 15
+          },
+          "final_globally_feasible": true,
+          "cumulative_changed_task_count": 84.0,
+          "max_event_changed_task_count": 40.0,
+          "cumulative_changed_piece_count": 627.0,
+          "max_event_changed_piece_count": 266.0,
+          "cumulative_changed_route_count": 107.0,
+          "max_event_changed_route_count": 42.0,
+          "cumulative_new_route_count": 0.0,
+          "max_event_new_route_count": 0.0,
+          "cumulative_new_task_count": 1.0,
+          "max_event_new_task_count": 1.0,
+          "cumulative_existing_task_eta_change_total": 11033.654813748744,
+          "max_event_existing_task_eta_change_total": 4162.232013526172,
+          "cumulative_existing_task_service_start_change_total": 4582.463836249565,
+          "max_event_existing_task_service_start_change_total": 2213.529091422317,
+          "cumulative_new_task_eta_total": 85.20157136208543,
+          "max_event_new_task_eta_total": 85.20157136208543,
+          "average_event_stable_task_rate": 0.9036773709365248,
+          "min_event_stable_task_rate": 0.8625429553264605,
+          "last_event_id": "M003",
+          "cumulative_new_task_eta_avg": 85.20157136208543
+        }
+      },
+      "high": {
+        "event_file": "configs/events_high.json",
+        "event_count": 4,
+        "final_cost": 138348.26979471673,
+        "final_emission": 15179.811964727642,
+        "globally_feasible": true,
+        "stability_summary": {
+          "event_metric_scope": "per_event_delta_vs_pre_event_plan",
+          "event_count": 4,
+          "initial_total_cost": 144575.1867802822,
+          "final_total_cost": 138348.26979471673,
+          "final_minus_initial_cost": -6226.916985565476,
+          "cumulative_delta_cost": -6226.916985565476,
+          "cumulative_abs_delta_cost": 6523.7979979321535,
+          "cumulative_delta_cost_consistency_error": 0.0,
+          "initial_route_count": 170,
+          "final_route_count": 170,
+          "final_route_count_delta": 0,
+          "final_total_emission": 15179.811964727642,
+          "final_used_vehicle_count": {
+            "F3000": 60,
+            "F1500": 50,
+            "F1250": 35,
+            "E3000": 10,
+            "E1250": 15
+          },
+          "final_globally_feasible": true,
+          "cumulative_changed_task_count": 85.0,
+          "max_event_changed_task_count": 32.0,
+          "cumulative_changed_piece_count": 674.0,
+          "max_event_changed_piece_count": 299.0,
+          "cumulative_changed_route_count": 109.0,
+          "max_event_changed_route_count": 42.0,
+          "cumulative_new_route_count": 0.0,
+          "max_event_new_route_count": 0.0,
+          "cumulative_new_task_count": 1.0,
+          "max_event_new_task_count": 1.0,
+          "cumulative_existing_task_eta_change_total": 18787.56076681438,
+          "max_event_existing_task_eta_change_total": 6878.037149407272,
+          "cumulative_existing_task_service_start_change_total": 4770.05480797745,
+          "max_event_existing_task_service_start_change_total": 1879.4813859034143,
+          "cumulative_new_task_eta_total": 85.20157136208543,
+          "max_event_new_task_eta_total": 85.20157136208543,
+          "average_event_stable_task_rate": 0.9269107714184145,
+          "min_event_stable_task_rate": 0.8900343642611683,
+          "last_event_id": "H004",
+          "cumulative_new_task_eta_avg": 85.20157136208543
+        }
+      }
+    }
+  },
+  "paper_outputs": {
+    "paper_tables": [
+      "outputs/paper_tables/q1_q2_full_comparison.csv",
+      "outputs/lower_bound_gap.json"
+    ],
+    "paper_figures": [
+      "outputs/paper_figures/q1_convergence.png",
+      "outputs/paper_figures/q1_q2_cost_compare.png",
+      "outputs/paper_figures/q1_q2_service_emission_compare.png",
+      "outputs/paper_figures/q3_event_metrics.png"
+    ],
+    "manifest_path": "outputs/paper_artifacts_manifest.json"
+  },
+  "stage_durations_sec": {
+    "q1_multi_seed": 434.083,
+    "q2_warm_start": 504.58,
+    "q3_case_01": 58.678,
+    "experiments": 415.149,
+    "export_paper": 0.794,
+    "validate_results": 0.694
+  },
+  "total_runtime_sec": 1415.085,
+  "validation": {
+    "is_valid": true,
+    "passed_count": 51,
+    "failed_count": 0,
+    "report_path": "outputs\\final_validation_report.json"
+  }
+}

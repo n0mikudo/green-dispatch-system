@@ -1,0 +1,18 @@
+{
+  "resume_key": {
+    "profile": "medium",
+    "seed": 22,
+    "alns_iterations": 80,
+    "local_search_frequency": 20,
+    "exact_repair_frequency": 80,
+    "max_destroy_task_count": 16,
+    "max_candidate_routes_per_task": 14,
+    "max_candidate_insertions_per_task": 50
+  },
+  "solution_id": "q1_seed_22",
+  "total_cost": 131380.0542032301,
+  "total_emission": 13380.586256537701,
+  "route_count": 164,
+  "globally_feasible": true,
+  "written_at_runtime_sec": 346.12
+}

@@ -1,0 +1,5 @@
+﻿candidate_id,mode,q2_seed,solution_id,total_cost,total_emission,route_count,globally_feasible,fallback_used,final_solution_source,green_task_by_electric_count,green_task_by_fuel_after_forbid_count,green_task_by_fuel_before_forbid_count,runtime_sec,seed_label,selected
+q2_warm_start_111,warm_start,111,q2_warm_start_111,141864.5015610415,14244.920202039037,166,True,False,policy_enforced_retry,13,22,0,4.439,best_seed_plus_100,False
+q2_direct_scratch_111,direct_scratch,111,q2_direct_scratch_111,156889.52634320728,18030.948931136678,185,True,False,direct_policy_scratch,26,9,0,5.023,best_seed_plus_100,False
+q2_warm_start_411,warm_start,411,q2_warm_start_411,140904.4535400929,14241.946883038147,163,True,False,policy_enforced_retry,13,22,0,3.374,best_seed_plus_400,True
+q2_direct_scratch_411,direct_scratch,411,q2_direct_scratch_411,156889.52634320728,18030.948931136678,185,True,False,direct_policy_scratch,26,9,0,5.051,best_seed_plus_400,False

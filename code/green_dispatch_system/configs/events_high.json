@@ -1,0 +1,34 @@
+[
+  {
+    "event_id": "H001",
+    "event_type": "add_order",
+    "event_time_min": 150,
+    "customer_id": 8,
+    "weight": 600.0,
+    "volume": 1.6,
+    "tw_start_min": 240,
+    "tw_end_min": 300
+  },
+  {
+    "event_id": "H002",
+    "event_type": "cancel_order",
+    "event_time_min": 240,
+    "raw_order_ids": [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008]
+  },
+  {
+    "event_id": "H003",
+    "event_type": "change_address",
+    "event_time_min": 360,
+    "task_id": "AUTO_SELECT_LATEST_ROUTE_TASK",
+    "new_x": 5.2,
+    "new_y": 6.1
+  },
+  {
+    "event_id": "H004",
+    "event_type": "change_time_window",
+    "event_time_min": 440,
+    "task_id": "AUTO_SELECT_LATEST_ROUTE_TASK",
+    "new_tw_start_min": 480,
+    "new_tw_end_min": 520
+  }
+]

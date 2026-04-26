@@ -1,0 +1,20 @@
+{
+  "warm_start_solution_id": "q1_seed_11",
+  "warm_start_cost": 150361.02949459737,
+  "warm_start_emission": 15064.304782370717,
+  "repair_mode": "targeted_repair",
+  "violating_green_task_count": 0,
+  "violating_green_tasks": [],
+  "repaired_start_cost": 150361.02949459737,
+  "repaired_start_policy_violation_count": 30,
+  "delayed_route_count": 0,
+  "ev_reinserted_task_count": 13,
+  "fuel_after_16_task_count": 22,
+  "fallback_used": false,
+  "final_solution_source": "policy_enforced_retry",
+  "final_solution_id": "q2_best",
+  "green_task_service_count": 35,
+  "green_task_by_electric_count": 13,
+  "green_task_by_fuel_after_forbid_count": 22,
+  "green_task_by_fuel_before_forbid_count": 0
+}

@@ -1,0 +1,325 @@
+{
+  "is_valid": true,
+  "passed_count": 51,
+  "failed_count": 0,
+  "checks": [
+    {
+      "name": "processed.audit_report.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "processed.customers_master.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "processed.orders_clean.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "processed.shipment_pieces.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "processed.virtual_tasks.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "processed.distance_matrix.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "processed.node_coordinates.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "processed.green_count_strict_is_15",
+      "passed": true,
+      "detail": 15
+    },
+    {
+      "name": "processed.virtual_task_count_is_149",
+      "passed": true,
+      "detail": 149
+    },
+    {
+      "name": "processed.missing_counts_expected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.best_solution.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.route_table.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.stop_table.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.cost_breakdown.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.summary_metrics.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.run_meta.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.feasibility_report.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q1.globally_feasible",
+      "passed": true,
+      "detail": {
+        "solution_id": "q1_seed_11",
+        "problem": "q1",
+        "missing_piece_count": 0,
+        "duplicate_piece_count": 0,
+        "fleet_violations": {},
+        "route_violation_codes": {},
+        "is_globally_feasible": true
+      }
+    },
+    {
+      "name": "q1.assignment_map_covers_routes",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "q1.assignment_map_matches_vehicle_type",
+      "passed": true,
+      "detail": {
+        "mismatch": []
+      }
+    },
+    {
+      "name": "q1.cost_breakdown_sums_to_summary",
+      "passed": true,
+      "detail": {
+        "cost_sum": 128368.83937214495,
+        "summary_total_cost": 128368.83937214497
+      }
+    },
+    {
+      "name": "q2.best_solution.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q2.route_table.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q2.stop_table.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q2.cost_breakdown.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q2.summary_metrics.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q2.run_meta.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q2.feasibility_report.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q2.globally_feasible",
+      "passed": true,
+      "detail": {
+        "solution_id": "q2_best_scratch",
+        "problem": "q2",
+        "missing_piece_count": 0,
+        "duplicate_piece_count": 0,
+        "fleet_violations": {},
+        "route_violation_codes": {},
+        "is_globally_feasible": true
+      }
+    },
+    {
+      "name": "q2.assignment_map_covers_routes",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "q2.assignment_map_matches_vehicle_type",
+      "passed": true,
+      "detail": {
+        "mismatch": []
+      }
+    },
+    {
+      "name": "q2.cost_breakdown_sums_to_summary",
+      "passed": true,
+      "detail": {
+        "cost_sum": 146683.44631609262,
+        "summary_total_cost": 146683.4463160926
+      }
+    },
+    {
+      "name": "q3.best_solution.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.route_table.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.stop_table.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.cost_breakdown.csv.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.summary_metrics.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.run_meta.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.feasibility_report.json.exists_nonempty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.globally_feasible",
+      "passed": true,
+      "detail": {
+        "solution_id": "q3_replanned",
+        "problem": "q3",
+        "missing_piece_count": 0,
+        "duplicate_piece_count": 0,
+        "fleet_violations": {},
+        "route_violation_codes": {},
+        "is_globally_feasible": true
+      }
+    },
+    {
+      "name": "q3.assignment_map_covers_routes",
+      "passed": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "q3.assignment_map_matches_vehicle_type",
+      "passed": true,
+      "detail": {
+        "mismatch": []
+      }
+    },
+    {
+      "name": "q3.cost_breakdown_sums_to_summary",
+      "passed": true,
+      "detail": {
+        "cost_sum": 139578.0509647315,
+        "summary_total_cost": 139578.0509647315
+      }
+    },
+    {
+      "name": "q2.green_task_service_all_policy_feasible",
+      "passed": true,
+      "detail": {
+        "rows": 35
+      }
+    },
+    {
+      "name": "q3.event_metrics_reasonable",
+      "passed": true,
+      "detail": {
+        "bad_events": [],
+        "stop_count": 291
+      }
+    },
+    {
+      "name": "q3.stability_event_count_matches_event_table",
+      "passed": true,
+      "detail": {
+        "stability_event_count": 4,
+        "event_rows": 4
+      }
+    },
+    {
+      "name": "q3.event_rows_have_explicit_metric_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "q3.cumulative_delta_cost_matches_stability",
+      "passed": true,
+      "detail": {
+        "event_sum": -7105.395351361105,
+        "stability": -7105.395351361105
+      }
+    },
+    {
+      "name": "q3.final_total_cost_matches_summary_metrics",
+      "passed": true,
+      "detail": {
+        "stability_final_total_cost": 139578.0509647315,
+        "summary_total_cost": 139578.0509647315
+      }
+    },
+    {
+      "name": "q3.cumulative_delta_cost_telescopes",
+      "passed": true,
+      "detail": {
+        "error": 0.0
+      }
+    },
+    {
+      "name": "outputs.no_absolute_or_private_paths",
+      "passed": true,
+      "detail": {
+        "files": []
+      }
+    }
+  ]
+}

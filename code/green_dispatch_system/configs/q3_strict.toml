@@ -1,0 +1,13 @@
+[extends]
+base = "q3.toml"
+
+[dynamic]
+enabled = true
+freeze_horizon_min = 30
+committed_eta_threshold_min = 20
+stability_weight = 25.0
+eta_change_weight = 0.02
+new_vehicle_weight = 200.0
+preserve_frozen_prefix = true
+preserve_vehicle_assignment = true
+

@@ -22,5 +22,13 @@
     "task_id": "AUTO_SELECT_LATEST_ROUTE_TASK",
     "new_tw_start_min": 510,
     "new_tw_end_min": 560
+  },
+  {
+    "event_id": "E004",
+    "event_type": "change_address",
+    "event_time_min": 360,
+    "task_id": "AUTO_SELECT_LATEST_ROUTE_TASK",
+    "new_x": 6.2,
+    "new_y": 4.8
   }
 ]

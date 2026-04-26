@@ -1,0 +1,8 @@
+﻿experiment_name,total_cost,total_emission,route_count,feasible,runtime_sec,violation_summary,delta_cost_pct
+main_method,148038.4720959561,16886.495318877838,179,True,71.457,"{""fleet_violations"": {}, ""route_violation_codes"": {}, ""assignment_failed"": false}",0.0
+no_runtime_refinement,79780.33380885136,6984.598425057461,109,True,37.703,"{""fleet_violations"": {}, ""route_violation_codes"": {}, ""assignment_failed"": false}",-0.46108377991675664
+greedy_fleet_assignment,1000000000000.0,3938.532880918301,148,False,74.132,"{""fleet_violations"": {""__assignment_failed__"": 19}, ""route_violation_codes"": {}, ""assignment_failed"": true}",6754999.8172998205
+no_local_search,146908.14764630722,17162.069384042243,174,True,28.795,"{""fleet_violations"": {}, ""route_violation_codes"": {}, ""assignment_failed"": false}",-0.0076353425811921324
+no_exact_repair,147726.1864708754,16932.056085761185,178,True,74.647,"{""fleet_violations"": {}, ""route_violation_codes"": {}, ""assignment_failed"": false}",-0.002109489652651076
+no_targeted_repair,144683.87125600918,16520.20756068847,170,True,73.154,"{""fleet_violations"": {}, ""route_violation_codes"": {}, ""assignment_failed"": false}",-0.022660331415556064
+no_stability_penalty,143892.42422851725,16501.659200740003,172,True,68.725,"{""fleet_violations"": {}, ""route_violation_codes"": {}, ""assignment_failed"": false}",-0.02800655673311356

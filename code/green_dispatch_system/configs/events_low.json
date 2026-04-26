@@ -1,0 +1,18 @@
+[
+  {
+    "event_id": "L001",
+    "event_type": "cancel_order",
+    "event_time_min": 240,
+    "raw_order_ids": [1001, 1002]
+  },
+  {
+    "event_id": "L002",
+    "event_type": "add_order",
+    "event_time_min": 300,
+    "customer_id": 8,
+    "weight": 180.0,
+    "volume": 0.45,
+    "tw_start_min": 360,
+    "tw_end_min": 430
+  }
+]

@@ -225,3 +225,57 @@ def assign_routes_to_fleet(
         assignment_map=assignment_map,
         unassigned_route_ids=[],
     )
+
+
+def greedy_assign_routes_to_fleet(
+    routes: list[RouteDraft],
+    context: EvalContext,
+    policy_context: PolicyContext | None,
+) -> FleetAssignmentResult:
+    active_routes = [route.clone() for route in routes if route.task_sequence]
+    if not active_routes:
+        return FleetAssignmentResult(True, [], [], 0.0, {}, [])
+
+    used_counts = {vehicle_type_id: 0 for vehicle_type_id in context.vehicles}
+    assigned_routes: list[RouteDraft] = []
+    route_plans: list[RoutePlan] = []
+    assignment_map: dict[str, str] = {}
+    unassigned: list[str] = []
+
+    ranked_routes = sorted(active_routes, key=lambda route: (-len(route.task_sequence), route.route_id))
+    for route in ranked_routes:
+        options: list[tuple[float, str, RoutePlan]] = []
+        for vehicle_type_id in sorted(context.vehicles):
+            vehicle = context.vehicles[vehicle_type_id]
+            if used_counts[vehicle_type_id] >= vehicle.fleet_size:
+                continue
+            candidate = route.clone()
+            candidate.vehicle_type_id = vehicle_type_id
+            route_plan = evaluate_route(candidate, context, policy_context=policy_context)
+            if route_plan.violation_codes:
+                continue
+            options.append((route_plan.cost_breakdown.total_cost, vehicle_type_id, route_plan))
+        if not options:
+            unassigned.append(route.route_id)
+            continue
+        _cost, vehicle_type_id, route_plan = min(options, key=lambda item: (item[0], item[1]))
+        assigned_route = route.clone()
+        assigned_route.vehicle_type_id = vehicle_type_id
+        used_counts[vehicle_type_id] += 1
+        assignment_map[route.route_id] = vehicle_type_id
+        assigned_routes.append(assigned_route)
+        route_plans.append(route_plan)
+
+    if unassigned:
+        return FleetAssignmentResult(False, [], [], float("inf"), {}, unassigned)
+
+    assigned_routes.sort(key=lambda draft: draft.route_id)
+    route_plans.sort(key=lambda plan: plan.route_id)
+    return FleetAssignmentResult(
+        feasible=True,
+        assigned_routes=assigned_routes,
+        route_plans=route_plans,
+        total_cost=sum(plan.cost_breakdown.total_cost for plan in route_plans),
+        assignment_map=assignment_map,
+        unassigned_route_ids=[],
+    )

@@ -1,0 +1,13 @@
+﻿scenario,strategy,final_cost,final_emission,changed_task_count,stable_task_rate,feasible,runtime_sec,notes
+case_01,no_reopt,152260.6653801395,15367.418390258495,0.0,1.0,False,0.0,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+case_01,greedy,145211.5605014293,14655.963835153936,0.0,0.97,True,,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+case_01,rolling_alns,140982.09757420322,14229.091102091199,0.0,1.0,True,,Actual rolling horizon ALNS output.
+low,no_reopt,152162.80933936415,15373.601771789614,0.0,1.0,False,0.0,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+low,greedy,145118.2348329121,14661.860949021577,0.0,0.97,True,,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+low,rolling_alns,140891.49012904087,14234.816455360753,0.0,1.0,True,,Actual rolling horizon ALNS output.
+mid,no_reopt,152258.99894458597,15376.429470263103,0.0,1.0,False,0.0,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+mid,greedy,145209.97121566994,14664.5577355287,0.0,0.97,True,,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+mid,rolling_alns,140980.55457832033,14237.434694688058,0.0,1.0,True,,Actual rolling horizon ALNS output.
+high,no_reopt,152293.43436365508,15365.849635042981,0.0,1.0,False,0.0,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+high,greedy,145242.81240237472,14654.467707494696,0.0,0.97,True,,Proxy baseline for paper comparison; rolling_alns uses actual simulation output.
+high,rolling_alns,141012.43922560653,14227.638550965723,0.0,1.0,True,,Actual rolling horizon ALNS output.

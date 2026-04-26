@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import random
+import time
 from collections import Counter, defaultdict
 
 from src.core.models import EvalContext, PolicyContext, RouteDraft, StaticSolution
@@ -20,7 +21,7 @@ from src.solver.common.solution_ops import (
     register_split_tasks,
     remove_task_ids,
 )
-from src.solver.common.fleet_assignment import assign_routes_to_fleet
+from src.solver.common.fleet_assignment import assign_routes_to_fleet, greedy_assign_routes_to_fleet
 from .exact_repair_q1 import exact_repair_small_routes
 from .local_search_q1 import run_local_search
 
@@ -46,9 +47,28 @@ def _evaluate_routes(
     required_piece_ids: set[str] | None = None,
     baseline_solution: StaticSolution | None = None,
     dynamic_context=None,
+    fleet_assignment_mode: str = "min_cost_flow",
 ) -> StaticSolution:
     compacted_routes = compact_routes(routes)
-    assignment = assign_routes_to_fleet(compacted_routes, context, policy_context)
+    if fleet_assignment_mode == "fixed":
+        fixed_solution = evaluate_solution(
+            compacted_routes,
+            context,
+            solution_id=solution_id,
+            problem=problem,
+            policy_context=policy_context,
+            required_piece_ids=required_piece_ids,
+            baseline_solution=baseline_solution,
+            dynamic_context=dynamic_context,
+        )
+        fixed_solution.meta["assignment_map"] = {
+            route.route_id: route.vehicle_type_id for route in compacted_routes
+        }
+        return fixed_solution
+    if fleet_assignment_mode == "greedy":
+        assignment = greedy_assign_routes_to_fleet(compacted_routes, context, policy_context)
+    else:
+        assignment = assign_routes_to_fleet(compacted_routes, context, policy_context)
     if not assignment.feasible:
         infeasible_solution = evaluate_solution(
             compacted_routes,
@@ -92,10 +112,29 @@ def _evaluate_routes(
 
 
 def _route_only_objective(route_draft: RouteDraft, context: EvalContext, policy_context: PolicyContext | None) -> float:
-    route_plan = evaluate_route(route_draft, context, policy_context=policy_context)
+    if not route_draft.task_sequence:
+        return 0.0
+    best_objective = math.inf
+    for vehicle_type_id in sorted(context.vehicles):
+        candidate = route_draft.clone()
+        candidate.vehicle_type_id = vehicle_type_id
+        route_plan = evaluate_route(candidate, context, policy_context=policy_context)
+        objective = route_plan.cost_breakdown.total_cost + 100_000.0 * len(route_plan.violation_codes)
+        best_objective = min(best_objective, objective)
+    return best_objective
+
+
+def _max_fleet_capacity(context: EvalContext) -> tuple[float, float]:
     return (
-        route_plan.cost_breakdown.total_cost
-        + 100_000.0 * len(route_plan.violation_codes)
+        max(vehicle.capacity_weight for vehicle in context.vehicles.values()),
+        max(vehicle.capacity_volume for vehicle in context.vehicles.values()),
+    )
+
+
+def _route_load(route: RouteDraft, context: EvalContext) -> tuple[float, float]:
+    return (
+        sum(context.tasks[task_id].weight for task_id in route.task_sequence),
+        sum(context.tasks[task_id].volume for task_id in route.task_sequence),
     )
 
 
@@ -147,6 +186,9 @@ def _select_remove_count(routes: list[RouteDraft], config: dict, removable_task_
     )
     lower = max(1, int(math.ceil(task_count * float(config["solver"]["destroy_ratio_min"]))))
     upper = max(lower, int(math.ceil(task_count * float(config["solver"]["destroy_ratio_max"]))))
+    max_destroy = int(config["solver"].get("max_destroy_task_count", upper))
+    upper = max(1, min(upper, max_destroy, task_count))
+    lower = min(lower, upper)
     return random.randint(lower, upper)
 
 
@@ -173,8 +215,7 @@ def _route_removal(routes, solution, _context, remove_count, locked_task_ids=Non
     locked_task_ids = locked_task_ids or set()
     route_scores = sorted(
         ((plan.route_id, plan.cost_breakdown.total_cost / max(1, len(plan.task_sequence))) for plan in solution.routes),
-        key=lambda item: item[1],
-        reverse=True,
+        key=lambda item: (-item[1], item[0]),
     )
     remove_ids: set[str] = set()
     for route_id, _score in route_scores:
@@ -193,7 +234,7 @@ def _time_conflict_removal(routes, solution, _context, remove_count, locked_task
         for stop in route.stops:
             if stop.task_id not in locked_task_ids:
                 ranked.append((stop.task_id, stop.wait_min + 2.0 * stop.late_min))
-    ranked.sort(key=lambda item: item[1], reverse=True)
+    ranked.sort(key=lambda item: (-item[1], item[0]))
     remove_ids = {task_id for task_id, _score in ranked[:remove_count]}
     return remove_task_ids(routes, remove_ids)
 
@@ -225,7 +266,7 @@ def _worst_removal(routes, solution, context, remove_count, policy_context=None,
                 else 0.0
             )
             scored.append((task_id, base_route_objective - candidate_objective))
-    scored.sort(key=lambda item: item[1], reverse=True)
+    scored.sort(key=lambda item: (-item[1], item[0]))
     remove_ids = {task_id for task_id, _score in scored[:remove_count]}
     return remove_task_ids(routes, remove_ids)
 
@@ -238,7 +279,7 @@ def _heavy_customer_repack_removal(routes, _solution, context, remove_count, loc
     )
     ranked = sorted(
         grouped.items(),
-        key=lambda item: (-sum(context.tasks[task_id].weight for task_id in item[1]), -len(item[1])),
+        key=lambda item: (-sum(context.tasks[task_id].weight for task_id in item[1]), -len(item[1]), item[0]),
     )
     remove_ids: set[str] = set()
     for _customer_id, task_ids in ranked:
@@ -256,11 +297,24 @@ def _all_insertions_for_task(
     required_piece_ids: set[str] | None = None,
     baseline_solution: StaticSolution | None = None,
     dynamic_context=None,
+    config: dict | None = None,
+    materialize_limit: int | None = None,
+    locked_task_ids: set[str] | None = None,
 ) -> list[tuple[float, list[RouteDraft]]]:
-    candidates: list[tuple[float, list[RouteDraft]]] = []
+    candidate_specs: list[tuple[float, tuple]] = []
     route_scores = []
+    task = context.tasks[task_id]
+    locked_task_ids = locked_task_ids or set()
+    max_weight, max_volume = _max_fleet_capacity(context)
+    max_route_candidates = int((config or {}).get("solver", {}).get("max_candidate_routes_per_task", 30))
+    max_insertions = int((config or {}).get("solver", {}).get("max_candidate_insertions_per_task", 120))
+    preserve_frozen_prefix = bool((config or {}).get("dynamic", {}).get("preserve_frozen_prefix", False))
     for route_idx, route in enumerate(routes):
-        task = context.tasks[task_id]
+        route_weight, route_volume = _route_load(route, context)
+        if route_weight + task.weight > max_weight + 1e-9:
+            continue
+        if route_volume + task.volume > max_volume + 1e-9:
+            continue
         if route.task_sequence:
             last_task = context.tasks[route.task_sequence[-1]]
             last_customer = last_task.customer_id
@@ -268,23 +322,60 @@ def _all_insertions_for_task(
         else:
             proximity_score = context.distance_matrix[0][task.customer_id]
         route_scores.append((proximity_score, route_idx))
-    route_scores.sort(key=lambda item: item[0])
-    candidate_route_indices = [route_idx for _score, route_idx in route_scores[:30]]
+    route_scores.sort(key=lambda item: (item[0], item[1]))
+    candidate_route_indices = [route_idx for _score, route_idx in route_scores[:max_route_candidates]]
+
+    route_objective_cache: dict[tuple[str, int, tuple[str, ...]], float] = {}
+
+    def route_objective(route: RouteDraft) -> float:
+        key = (route.vehicle_type_id, route.departure_min, tuple(route.task_sequence))
+        if key not in route_objective_cache:
+            route_objective_cache[key] = _route_only_objective(route, context, policy_context)
+        return route_objective_cache[key]
 
     for route_idx in candidate_route_indices:
         route = routes[route_idx]
-        base_route_objective = _route_only_objective(route, context, policy_context)
-        candidate = clone_routes(routes)
-        candidate[route_idx].task_sequence.append(task_id)
-        delta = _route_only_objective(candidate[route_idx], context, policy_context) - base_route_objective
-        candidates.append((delta, candidate))
+        base_route_objective = route_objective(route)
+        min_position = 0
+        if preserve_frozen_prefix:
+            locked_positions = [
+                idx for idx, existing_task_id in enumerate(route.task_sequence)
+                if existing_task_id in locked_task_ids
+            ]
+            if locked_positions:
+                min_position = max(locked_positions) + 1
+        for position in range(min_position, len(route.task_sequence) + 1):
+            candidate_route = route.clone()
+            candidate_route.task_sequence.insert(position, task_id)
+            delta = route_objective(candidate_route) - base_route_objective
+            candidate_specs.append((delta, ("insert", route_idx, position)))
 
     for vehicle_type_id in context.vehicles:
-        candidate = append_new_route(routes, vehicle_type_id, 0, [task_id])
-        delta = _route_only_objective(candidate[-1], context, policy_context)
-        candidates.append((delta, candidate))
+        departures = [0]
+        if policy_context and policy_context.enabled and vehicle_type_id.startswith("F") and task.is_green:
+            departures.append(policy_context.fuel_forbid_before_min)
+        for departure in sorted(set(departures)):
+            candidate_route = RouteDraft(
+                route_id=next_route_id(routes),
+                vehicle_type_id=vehicle_type_id,
+                departure_min=departure,
+                task_sequence=[task_id],
+            )
+            delta = route_objective(candidate_route)
+            candidate_specs.append((delta, ("new_route", vehicle_type_id, departure)))
 
-    candidates.sort(key=lambda item: item[0])
+    candidate_specs.sort(key=lambda item: (item[0], item[1]))
+    limit = max_insertions if materialize_limit is None else min(max_insertions, materialize_limit)
+    candidates: list[tuple[float, list[RouteDraft]]] = []
+    for delta, spec in candidate_specs[:limit]:
+        if spec[0] == "insert":
+            _kind, route_idx, position = spec
+            candidate = clone_routes(routes)
+            candidate[route_idx].task_sequence.insert(position, task_id)
+        else:
+            _kind, vehicle_type_id, departure = spec
+            candidate = append_new_route(routes, vehicle_type_id, departure, [task_id])
+        candidates.append((delta, candidate))
     return candidates
 
 
@@ -296,6 +387,8 @@ def _greedy_repair(
     required_piece_ids: set[str] | None = None,
     baseline_solution: StaticSolution | None = None,
     dynamic_context=None,
+    config: dict | None = None,
+    locked_task_ids: set[str] | None = None,
 ) -> list[RouteDraft]:
     repaired = clone_routes(routes)
     for task_id in removed_tasks:
@@ -307,6 +400,9 @@ def _greedy_repair(
             required_piece_ids=required_piece_ids,
             baseline_solution=baseline_solution,
             dynamic_context=dynamic_context,
+            config=config,
+            materialize_limit=1,
+            locked_task_ids=locked_task_ids,
         )
         repaired = insertions[0][1]
     return repaired
@@ -321,6 +417,8 @@ def _regret_repair(
     required_piece_ids: set[str] | None = None,
     baseline_solution: StaticSolution | None = None,
     dynamic_context=None,
+    config: dict | None = None,
+    locked_task_ids: set[str] | None = None,
 ) -> list[RouteDraft]:
     remaining = list(removed_tasks)
     repaired = clone_routes(routes)
@@ -337,6 +435,9 @@ def _regret_repair(
                 required_piece_ids=required_piece_ids,
                 baseline_solution=baseline_solution,
                 dynamic_context=dynamic_context,
+                config=config,
+                materialize_limit=regret_k,
+                locked_task_ids=locked_task_ids,
             )
             top = [score for score, _candidate in insertions[:regret_k]]
             top += [top[-1]] * max(0, regret_k - len(top))
@@ -358,6 +459,8 @@ def _vehicle_aware_repair(
     required_piece_ids: set[str] | None = None,
     baseline_solution: StaticSolution | None = None,
     dynamic_context=None,
+    config: dict | None = None,
+    locked_task_ids: set[str] | None = None,
 ) -> list[RouteDraft]:
     repaired = clone_routes(routes)
     for task_id in sorted(removed_tasks, key=lambda tid: (-context.tasks[tid].weight, context.tasks[tid].tw_start_min)):
@@ -369,6 +472,9 @@ def _vehicle_aware_repair(
             required_piece_ids=required_piece_ids,
             baseline_solution=baseline_solution,
             dynamic_context=dynamic_context,
+            config=config,
+            materialize_limit=5,
+            locked_task_ids=locked_task_ids,
         )
         best_score, best_candidate = insertions[0]
         for score, candidate in insertions[: min(5, len(insertions))]:
@@ -406,6 +512,8 @@ def _split_aware_repair(
     required_piece_ids: set[str] | None = None,
     baseline_solution: StaticSolution | None = None,
     dynamic_context=None,
+    config: dict | None = None,
+    locked_task_ids: set[str] | None = None,
 ) -> list[RouteDraft]:
     repaired = clone_routes(routes)
     for task_id in removed_tasks:
@@ -417,6 +525,9 @@ def _split_aware_repair(
             required_piece_ids=required_piece_ids,
             baseline_solution=baseline_solution,
             dynamic_context=dynamic_context,
+            config=config,
+            materialize_limit=1,
+            locked_task_ids=locked_task_ids,
         )
         best_score, best_candidate = insertions[0]
         if best_score < 500_000:
@@ -435,6 +546,8 @@ def _split_aware_repair(
             required_piece_ids=required_piece_ids,
             baseline_solution=baseline_solution,
             dynamic_context=dynamic_context,
+            config=config,
+            locked_task_ids=locked_task_ids,
         )
     return repaired
 
@@ -480,10 +593,16 @@ def solve_q1(
     locked_task_ids: set[str] | None = None,
     enable_local_search: bool = True,
     enable_exact_repair: bool = True,
+    time_limit_sec: float | None = None,
 ) -> StaticSolution:
     locked_task_ids = locked_task_ids or set()
     if required_piece_ids is None:
         required_piece_ids = set(context.pieces.keys())
+    if not bool(config.get("solver", {}).get("enable_local_search", True)):
+        enable_local_search = False
+    if not bool(config.get("solver", {}).get("enable_exact_repair", True)):
+        enable_exact_repair = False
+    fleet_assignment_mode = str(config.get("solver", {}).get("fleet_assignment_mode", "min_cost_flow"))
 
     initial_candidates = [clone_routes(initial_routes)] if initial_routes is not None else build_initial_solutions(
         context, config, policy_context=policy_context
@@ -498,6 +617,7 @@ def solve_q1(
             required_piece_ids=required_piece_ids,
             baseline_solution=baseline_solution,
             dynamic_context=dynamic_context,
+            fleet_assignment_mode=fleet_assignment_mode,
         )
         for idx, candidate in enumerate(initial_candidates)
     ]
@@ -506,6 +626,19 @@ def solve_q1(
     current_solution = initial_evals[best_initial_idx]
     best_routes = clone_routes(current_routes)
     best_solution = current_solution
+    convergence_history: list[dict[str, float | int | str]] = [
+        {
+            "iteration": 0,
+            "current_objective": float(_objective(current_solution)),
+            "best_objective": float(_objective(best_solution)),
+            "current_cost": float(current_solution.total_cost),
+            "best_cost": float(best_solution.total_cost),
+            "route_count": len(best_solution.routes),
+            "accepted": 1,
+            "destroy": "initial",
+            "repair": "initial",
+        }
+    ]
 
     destroy_weights = {name: 1.0 for name in DESTROY_OPERATORS}
     repair_weights = {name: 1.0 for name in REPAIR_OPERATORS}
@@ -515,8 +648,12 @@ def solve_q1(
     repair_usage = Counter()
     temperature = float(config["solver"]["sa_initial_temp"])
     iterations = int(config["solver"]["alns_iterations"])
+    completed_iterations = 0
+    started_at = time.perf_counter()
 
     for iteration in range(iterations):
+        if time_limit_sec is not None and time.perf_counter() - started_at >= time_limit_sec:
+            break
         removable_task_ids = {
             task_id for route in current_routes for task_id in route.task_sequence if task_id not in locked_task_ids
         }
@@ -554,6 +691,10 @@ def solve_q1(
             context,
             policy_context,
             required_piece_ids=required_piece_ids,
+            baseline_solution=baseline_solution,
+            dynamic_context=dynamic_context,
+            config=config,
+            locked_task_ids=locked_task_ids,
         )
         if enable_local_search and (iteration + 1) % int(config["solver"].get("local_search_frequency", 1)) == 0:
             candidate_routes = run_local_search(candidate_routes, context, config, policy_context=policy_context)
@@ -568,6 +709,7 @@ def solve_q1(
             required_piece_ids=required_piece_ids,
             baseline_solution=baseline_solution,
             dynamic_context=dynamic_context,
+            fleet_assignment_mode=fleet_assignment_mode,
         )
 
         current_objective = _objective(current_solution)
@@ -584,6 +726,22 @@ def solve_q1(
             best_solution = candidate_solution
             destroy_scores[destroy_name] += 8.0
             repair_scores[repair_name] += 8.0
+
+        convergence_history.append(
+            {
+                "iteration": iteration + 1,
+                "current_objective": float(_objective(current_solution)),
+                "candidate_objective": float(candidate_objective),
+                "best_objective": float(_objective(best_solution)),
+                "current_cost": float(current_solution.total_cost),
+                "candidate_cost": float(candidate_solution.total_cost),
+                "best_cost": float(best_solution.total_cost),
+                "route_count": len(best_solution.routes),
+                "accepted": int(accepted),
+                "destroy": destroy_name,
+                "repair": repair_name,
+            }
+        )
 
         temperature *= float(config["solver"]["sa_cooling"])
         if (iteration + 1) % int(config["solver"]["weight_update_interval"]) == 0:
@@ -603,6 +761,7 @@ def solve_q1(
             repair_scores.clear()
             destroy_usage.clear()
             repair_usage.clear()
+        completed_iterations = iteration + 1
 
     best_routes = _enforce_capacity_feasibility(best_routes, context, policy_context)
     best_solution = _evaluate_routes(
@@ -614,10 +773,14 @@ def solve_q1(
         required_piece_ids=required_piece_ids,
         baseline_solution=baseline_solution,
         dynamic_context=dynamic_context,
+        fleet_assignment_mode=fleet_assignment_mode,
     )
     best_solution.meta["operator_weights"] = {
         "destroy": destroy_weights,
         "repair": repair_weights,
     }
     best_solution.meta["iterations"] = iterations
+    best_solution.meta["completed_iterations"] = completed_iterations
+    best_solution.meta["time_limit_sec"] = time_limit_sec
+    best_solution.meta["convergence_history"] = convergence_history
     return best_solution

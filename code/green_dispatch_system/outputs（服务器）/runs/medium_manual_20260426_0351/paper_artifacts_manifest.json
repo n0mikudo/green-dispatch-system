@@ -1,0 +1,289 @@
+{
+  "paper_tables": [
+    "outputs/paper_tables/data_audit_summary.csv",
+    "outputs/paper_tables/green_customers.csv",
+    "outputs/paper_tables/main_results_q1_q2_q3.csv",
+    "outputs/paper_tables/q1_vehicle_usage.csv",
+    "outputs/paper_tables/q1_cost_breakdown_summary.csv",
+    "outputs/paper_tables/q2_cost_breakdown_summary.csv",
+    "outputs/paper_tables/q1_q2_full_comparison.csv",
+    "outputs/paper_tables/green_task_reassignment.csv",
+    "outputs/paper_tables/q2_policy_compliance.csv",
+    "outputs/paper_tables/policy_repair_diagnostics.json",
+    "outputs/paper_tables/q3_event_response_table.csv",
+    "outputs/paper_tables/validation_summary.csv",
+    "outputs/paper_tables/multi_seed_summary.csv",
+    "outputs/paper_tables/lower_bound_gap.csv"
+  ],
+  "paper_figures": [
+    "outputs/paper_figures/fig_framework_ttg_sagd.png",
+    "outputs/paper_figures/fig_traceable_task_granulation.png",
+    "outputs/paper_figures/fig_green_cost_kernel.png",
+    "outputs/paper_figures/q1_convergence.png",
+    "outputs/paper_figures/fig_q1_q2_cost_stack.png",
+    "outputs/paper_figures/fig_q1_q2_vehicle_structure.png",
+    "outputs/paper_figures/fig_robustness_cost_distribution.png",
+    "outputs/paper_figures/fig_sensitivity_overview.png",
+    "outputs/paper_figures/fig_q3_event_waterfall.png",
+    "outputs/paper_figures/fig_q3_stable_rate.png"
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "table_data_audit",
+      "path": "outputs/paper_tables/data_audit_summary.csv",
+      "source_files": [
+        "data/processed/audit_report.json"
+      ],
+      "problem": "data",
+      "target_section": "数据审计",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_green_customers",
+      "path": "outputs/paper_tables/green_customers.csv",
+      "source_files": [
+        "data/processed/customers_master.csv"
+      ],
+      "problem": "data",
+      "target_section": "数据审计",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q1_main_result",
+      "path": "outputs/paper_tables/main_results_q1_q2_q3.csv",
+      "source_files": [
+        "outputs/q1",
+        "outputs/q2",
+        "outputs/q3"
+      ],
+      "problem": "Q1/Q2/Q3",
+      "target_section": "结果章节",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q1_vehicle_usage",
+      "path": "outputs/paper_tables/q1_vehicle_usage.csv",
+      "source_files": [
+        "outputs/q1/route_table.csv"
+      ],
+      "problem": "Q1",
+      "target_section": "问题一结果",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q1_cost_breakdown",
+      "path": "outputs/paper_tables/q1_cost_breakdown_summary.csv",
+      "source_files": [
+        "outputs/q1/cost_breakdown.csv"
+      ],
+      "problem": "Q1",
+      "target_section": "成本构成",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q2_cost_breakdown",
+      "path": "outputs/paper_tables/q2_cost_breakdown_summary.csv",
+      "source_files": [
+        "outputs/q2/cost_breakdown.csv"
+      ],
+      "problem": "Q2",
+      "target_section": "成本构成",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q2_policy_impact",
+      "path": "outputs/paper_tables/q1_q2_full_comparison.csv",
+      "source_files": [
+        "outputs/q1",
+        "outputs/q2"
+      ],
+      "problem": "Q2",
+      "target_section": "政策影响",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q2_green_reassignment",
+      "path": "outputs/paper_tables/green_task_reassignment.csv",
+      "source_files": [
+        "outputs/q1/stop_table.csv",
+        "outputs/q2/stop_table.csv"
+      ],
+      "problem": "Q2",
+      "target_section": "政策合规",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q2_policy_compliance",
+      "path": "outputs/paper_tables/q2_policy_compliance.csv",
+      "source_files": [
+        "outputs/q2/stop_table.csv"
+      ],
+      "problem": "Q2",
+      "target_section": "政策合规",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q2_policy_diagnostics",
+      "path": "outputs/paper_tables/policy_repair_diagnostics.json",
+      "source_files": [
+        "outputs/q2/best_solution.json"
+      ],
+      "problem": "Q2",
+      "target_section": "政策诊断",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_q3_event_response",
+      "path": "outputs/paper_tables/q3_event_response_table.csv",
+      "source_files": [
+        "outputs/q3/event_response_table.json"
+      ],
+      "problem": "Q3",
+      "target_section": "动态结果",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_validation_summary",
+      "path": "outputs/paper_tables/validation_summary.csv",
+      "source_files": [
+        "outputs/final_validation_report.json"
+      ],
+      "problem": "validation",
+      "target_section": "模型验证",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_multiseed_summary",
+      "path": "outputs/paper_tables/multi_seed_summary.csv",
+      "source_files": [
+        "outputs/formal_runs/multi_seed_summary.csv"
+      ],
+      "problem": "experiment",
+      "target_section": "多 seed",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "table_lower_bound_gap",
+      "path": "outputs/paper_tables/lower_bound_gap.csv",
+      "source_files": [
+        "outputs/lower_bound_gap.json"
+      ],
+      "problem": "experiment",
+      "target_section": "下界 gap",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_framework_ttg_sagd",
+      "path": "outputs/paper_figures/fig_framework_ttg_sagd.png",
+      "source_files": [],
+      "problem": "method",
+      "target_section": "方法章节",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_traceable_task_granulation",
+      "path": "outputs/paper_figures/fig_traceable_task_granulation.png",
+      "source_files": [],
+      "problem": "method",
+      "target_section": "方法章节",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_green_cost_kernel",
+      "path": "outputs/paper_figures/fig_green_cost_kernel.png",
+      "source_files": [],
+      "problem": "method",
+      "target_section": "方法章节",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_q1_convergence",
+      "path": "outputs/paper_figures/q1_convergence.png",
+      "source_files": [
+        "outputs/q1/best_solution.json"
+      ],
+      "problem": "Q1",
+      "target_section": "收敛曲线",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_q1_q2_cost_stack",
+      "path": "outputs/paper_figures/fig_q1_q2_cost_stack.png",
+      "source_files": [],
+      "problem": "Q2",
+      "target_section": "成本构成",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_q1_q2_vehicle_structure",
+      "path": "outputs/paper_figures/fig_q1_q2_vehicle_structure.png",
+      "source_files": [],
+      "problem": "Q2",
+      "target_section": "车辆结构",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_robustness_cost_distribution",
+      "path": "outputs/paper_figures/fig_robustness_cost_distribution.png",
+      "source_files": [],
+      "problem": "experiment",
+      "target_section": "鲁棒性",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_sensitivity",
+      "path": "outputs/paper_figures/fig_sensitivity_overview.png",
+      "source_files": [],
+      "problem": "experiment",
+      "target_section": "敏感性",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_q3_event_waterfall",
+      "path": "outputs/paper_figures/fig_q3_event_waterfall.png",
+      "source_files": [
+        "outputs/q3/event_response_table.json"
+      ],
+      "problem": "Q3",
+      "target_section": "动态结果",
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "artifact_id": "figure_q3_stable_rate",
+      "path": "outputs/paper_figures/fig_q3_stable_rate.png",
+      "source_files": [
+        "outputs/q3/event_response_table.json"
+      ],
+      "problem": "Q3",
+      "target_section": "动态结果",
+      "status": "ready",
+      "notes": ""
+    }
+  ],
+  "table_index": "outputs/paper_tables/table_index.csv",
+  "figure_index": "outputs/paper_figures/figure_index.csv",
+  "coverage": "outputs/paper_requirements_coverage.csv"
+}

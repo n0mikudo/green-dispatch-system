@@ -28,7 +28,7 @@ def test_exact_fleet_assignment_respects_type_counts_and_costs():
             1: {0: 10.0, 1: 0.0, 2: 5.0},
             2: {0: 10.0, 1: 5.0, 2: 0.0},
         },
-        speed_calendar=build_speed_calendar(TailSpeedMode.NORMAL_AFTER_17),
+        speed_calendar=build_speed_calendar(TailSpeedMode.REALISTIC_EVENING),
         cost_params={
             "wait_cost_per_hour": 20.0,
             "late_cost_per_hour": 50.0,

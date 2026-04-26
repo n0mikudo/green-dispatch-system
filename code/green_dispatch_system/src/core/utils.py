@@ -35,6 +35,12 @@ def euclidean_distance(x1: float, y1: float, x2: float, y2: float) -> float:
 
 def seed_everything(seed: int) -> None:
     random.seed(seed)
+    try:
+        import numpy as np
+
+        np.random.seed(seed)
+    except ImportError:
+        pass
 
 
 def relative_path_str(path: str | Path, base_dir: str | Path) -> str:

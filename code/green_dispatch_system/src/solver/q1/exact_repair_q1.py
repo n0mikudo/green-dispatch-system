@@ -26,17 +26,36 @@ def exact_repair_small_routes(
     policy_context: PolicyContext | None = None,
 ) -> list[RouteDraft]:
     limit = int(config["solver"]["exact_repair_route_size_limit"])
+    max_evaluations = int(config["solver"].get("exact_repair_max_evaluations_per_route", 30000))
     repaired = clone_routes(routes)
     grid = int(config["solver"]["departure_grid_min"])
+    full_departure_grid = bool(config["solver"].get("exact_repair_full_departure_grid", False))
+    departure_window = int(config["solver"].get("exact_repair_departure_window_min", 30))
+    full_departure_candidates = list(range(0, 721, grid))
+
+    def departure_candidates_for(route: RouteDraft) -> list[int]:
+        if full_departure_grid:
+            return full_departure_candidates
+        lower = max(0, int(route.departure_min) - departure_window)
+        upper = min(720, int(route.departure_min) + departure_window)
+        candidates = {0, int(route.departure_min)}
+        candidates.update(range(lower, upper + 1, grid))
+        if policy_context and policy_context.enabled and route.vehicle_type_id.startswith("F"):
+            candidates.add(policy_context.fuel_forbid_before_min)
+        return sorted(departure for departure in candidates if 0 <= departure <= 720)
 
     for route in repaired:
         if not route.task_sequence or len(route.task_sequence) > limit:
+            continue
+        departure_candidates = departure_candidates_for(route)
+        estimated_evaluations = math.factorial(len(route.task_sequence)) * len(context.vehicles) * len(departure_candidates)
+        if estimated_evaluations > max_evaluations:
             continue
         best_route = route.clone()
         best_objective = math.inf
         for perm in itertools.permutations(route.task_sequence):
             for vehicle_type_id in context.vehicles:
-                for departure in range(0, 721, grid):
+                for departure in departure_candidates:
                     candidate = RouteDraft(
                         route_id=route.route_id,
                         vehicle_type_id=vehicle_type_id,
@@ -52,4 +71,3 @@ def exact_repair_small_routes(
         route.departure_min = best_route.departure_min
         route.task_sequence = best_route.task_sequence
     return repaired
-

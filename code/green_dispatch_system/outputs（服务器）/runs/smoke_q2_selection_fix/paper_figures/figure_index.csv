@@ -1,0 +1,11 @@
+﻿artifact_id,path,source_files,problem,target_section,status,notes
+figure_framework_ttg_sagd,outputs/paper_figures/fig_framework_ttg_sagd.png,[],method,鏂规硶绔犺妭,ready,
+figure_traceable_task_granulation,outputs/paper_figures/fig_traceable_task_granulation.png,[],method,鏂规硶绔犺妭,ready,
+figure_green_cost_kernel,outputs/paper_figures/fig_green_cost_kernel.png,[],method,鏂规硶绔犺妭,ready,
+figure_q1_convergence,outputs/paper_figures/q1_convergence.png,['outputs/q1/best_solution.json'],Q1,鏀舵暃鏇茬嚎,ready,
+figure_q1_q2_cost_stack,outputs/paper_figures/fig_q1_q2_cost_stack.png,[],Q2,鎴愭湰鏋勬垚,ready,
+figure_q1_q2_vehicle_structure,outputs/paper_figures/fig_q1_q2_vehicle_structure.png,[],Q2,杞﹁締缁撴瀯,ready,
+figure_robustness_cost_distribution,outputs/paper_figures/fig_robustness_cost_distribution.png,[],experiment,robustness,ready,
+figure_sensitivity,outputs/paper_figures/fig_sensitivity_overview.png,[],experiment,sensitivity,ready,
+figure_q3_event_waterfall,outputs/paper_figures/fig_q3_event_waterfall.png,['outputs/q3/event_response_table.json'],Q3,dynamic_results,ready,
+figure_q3_stable_rate,outputs/paper_figures/fig_q3_stable_rate.png,['outputs/q3/event_response_table.json'],Q3,dynamic_results,ready,

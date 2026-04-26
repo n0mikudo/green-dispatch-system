@@ -1,0 +1,26 @@
+[
+  {
+    "event_id": "M001",
+    "event_type": "add_order",
+    "event_time_min": 150,
+    "customer_id": 8,
+    "weight": 300.0,
+    "volume": 0.8,
+    "tw_start_min": 240,
+    "tw_end_min": 300
+  },
+  {
+    "event_id": "M002",
+    "event_type": "cancel_order",
+    "event_time_min": 240,
+    "raw_order_ids": [1001, 1002, 1003, 1004, 1005]
+  },
+  {
+    "event_id": "M003",
+    "event_type": "change_time_window",
+    "event_time_min": 440,
+    "task_id": "AUTO_SELECT_LATEST_ROUTE_TASK",
+    "new_tw_start_min": 510,
+    "new_tw_end_min": 560
+  }
+]

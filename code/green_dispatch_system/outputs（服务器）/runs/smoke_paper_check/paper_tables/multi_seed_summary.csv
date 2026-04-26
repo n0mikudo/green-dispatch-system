@@ -1,0 +1,2 @@
+﻿problem,seed,resumed_from_existing,total_cost,total_emission,route_count,globally_feasible,output_dir,runtime_sec
+q1,11,False,150361.02949459737,15064.304782370717,185,True,outputs/formal_runs/q1_seed_11,5.38

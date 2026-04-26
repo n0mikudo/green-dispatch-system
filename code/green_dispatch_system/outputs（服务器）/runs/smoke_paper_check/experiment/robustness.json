@@ -1,0 +1,13 @@
+{
+  "mean_cost": 150456.4617273565,
+  "std_cost": 540.4579572030486,
+  "p95_cost": 151084.46380103056,
+  "mean_emission": 15068.024541197097,
+  "late_probability": 1.0,
+  "cvar95_cost": 151130.22410420154,
+  "mean_late_minutes": 1989.300501435408,
+  "p95_late_minutes": 2543.134375522803,
+  "max_late_minutes": 2637.318091685499,
+  "mean_late_task_count": 30.75,
+  "mean_late_customer_count": 21.05
+}
